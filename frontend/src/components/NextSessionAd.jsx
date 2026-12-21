@@ -32,7 +32,7 @@ export default function NextSessionAd({ enabled, notice }) {
     <section className="section-container py-4">
       <Link to="/coaching-presentiel"
             className="group flex max-w-3xl mx-auto bg-white dark:bg-academy-surfaceDark border border-academy-border rounded-2xl overflow-hidden hover:border-academy-textMain/25 hover:shadow-sm transition-all">
-        {/* Talon rouge, comme le ticket du concours */}
+        {/* Talon noir, comme le ticket du concours */}
         <span className="shrink-0 flex items-center px-3 sm:px-4 bg-academy-primary text-academy-onPrimary">
           <span className="[writing-mode:vertical-rl] rotate-180 text-[10px] font-black uppercase tracking-[0.25em]">Présentiel</span>
         </span>

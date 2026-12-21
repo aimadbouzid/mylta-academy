@@ -117,7 +117,7 @@ const defaultSettings = {
     animation: "marquee",
     hasCountdown: false,
     countdownDate: "",
-    backgroundColor: "bg-gradient-to-r from-red-600 to-red-500",
+    backgroundColor: "bg-gradient-to-r from-neutral-900 to-neutral-800",
     textColor: "text-white",
     icon: "sparkles",
     linkUrl: "/coaching-presentiel",
@@ -539,7 +539,7 @@ function readSettingsFromDisk() {
 // les valeurs par défaut au premier démarrage, donc un simple changement de
 // défaut ne l'atteint pas). Appliqué une fois : le prochain enregistrement admin
 // écrit settingsVersion à jour.
-const SETTINGS_VERSION = 27
+const SETTINGS_VERSION = 28
 const OLD_BANNER_TEXTS = ["🚀 Promo exceptionnelle : -50% sur toutes les formations ! Inscrivez-vous vite."]
 
 function migrateSettings(parsed, merged) {
@@ -695,6 +695,15 @@ function migrateSettings(parsed, merged) {
     }
     if (merged.topBanner?.countdownDate && new Date(merged.topBanner.countdownDate) < new Date()) {
       merged.topBanner = { ...merged.topBanner, hasCountdown: false, countdownDate: '' }
+    }
+  }
+
+  if ((parsed.settingsVersion || 1) < 28) {
+    // Le rouge disparaît de la plateforme : ce champ n'est pas affiché par le
+    // bandeau en production, mais il restait enregistré en rouge et ressort
+    // tel quel dans le formulaire d'administration.
+    if (merged.topBanner?.backgroundColor === 'bg-gradient-to-r from-red-600 to-red-500') {
+      merged.topBanner = { ...merged.topBanner, backgroundColor: defaultSettings.topBanner.backgroundColor }
     }
   }
 

@@ -727,7 +727,7 @@ function SiteCMSConfigTab() {
   const [bannerAnimation, setBannerAnimation] = useState('none')
   const [bannerHasCountdown, setBannerHasCountdown] = useState(false)
   const [bannerCountdownDate, setBannerCountdownDate] = useState('')
-  const [bannerBg, setBannerBg] = useState('bg-gradient-to-r from-red-600 to-red-500')
+  const [bannerBg, setBannerBg] = useState('bg-gradient-to-r from-neutral-900 to-neutral-800')
   const [bannerIcon, setBannerIcon] = useState('sparkles')
   const [bannerLinkUrl, setBannerLinkUrl] = useState('')
   const [bannerLinkText, setBannerLinkText] = useState('')
@@ -757,7 +757,7 @@ function SiteCMSConfigTab() {
           setBannerHasCountdown(data.topBanner.hasCountdown || false)
           // Format date for datetime-local input
           setBannerCountdownDate(data.topBanner.countdownDate ? new Date(data.topBanner.countdownDate).toISOString().slice(0, 16) : '')
-          setBannerBg(data.topBanner.backgroundColor || 'bg-gradient-to-r from-red-600 to-red-500')
+          setBannerBg(data.topBanner.backgroundColor || 'bg-gradient-to-r from-neutral-900 to-neutral-800')
           setBannerIcon(data.topBanner.icon || 'none')
           setBannerLinkUrl(data.topBanner.linkUrl || '')
           setBannerLinkText(data.topBanner.linkText || '')

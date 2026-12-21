@@ -5,7 +5,7 @@ import { PAPIER, ENCRE, ROUGE, fondPapier, TITRE, SERIF, MONO } from '../lib/pap
 import { getSessions } from '../api/sessions'
 
 // Annonce de la formation, dessinée comme un billet d'évènement imprimé :
-// papier crème tramé, souche rouge « ENTRÉE » sur la tranche, bords dentelés,
+// papier crème tramé, souche noire « ENTRÉE » sur la tranche, bords dentelés,
 // et un talon détachable à droite qui porte la date, le prix et la réservation.
 //
 // Les couleurs du billet ne suivent pas le thème du site : un billet est un
@@ -160,10 +160,8 @@ export default function FormationAd({ inPerson }) {
                 Dans {j} j {pad(h)} h {pad(mn)} min
               </p>
 
-              {/* Bouton en rouge de marque plutôt qu'en noir : sur un papier crème,
-                  le noir pèse comme un pavé d'encre alors que le rouge éclaire le
-                  billet et reprend la souche « Entrée ». Le reflet qui traverse
-                  accroche l'œil sans clignoter. */}
+              {/* Reprend l'encre noire de la souche « Entrée ». Le reflet qui
+                  traverse accroche l'œil sans clignoter. */}
               <Link to="/coaching-presentiel"
                     className="billet-reserver mt-2.5 block w-full text-center uppercase
                                text-[14px] sm:text-[15px] tracking-[0.12em] py-2.5"

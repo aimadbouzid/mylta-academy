@@ -8,7 +8,9 @@
 
 export const PAPIER = '#efe8da'
 export const ENCRE = '#17150f'
-export const ROUGE = '#c0392f'
+// Gardé sous ce nom parce que tout le billet l'appelle ainsi, mais la couleur
+// d'appui n'est plus rouge : elle suit l'accent noir du reste du site.
+export const ROUGE = '#1a1812'
 
 // Trame d'imprimerie : des points fins, comme l'impression d'un vrai ticket.
 export const TRAME = `radial-gradient(${ENCRE}1f 0.7px, transparent 0.8px)`
@@ -25,7 +27,7 @@ export const fondPapier = {
 // d'affiche, et les mentions en chasse fixe : deux polices étrangères au reste
 // du site, qui donnaient à ces blocs un air de vieille affiche de cinéma. On
 // reprend les polices du site — Archivo pour les titres, Inter pour le texte —
-// et il ne reste de l'imprimé que le papier, la trame et la bande rouge.
+// et il ne reste de l'imprimé que le papier, la trame et la bande d'encre.
 export const TITRE = { fontFamily: '"Archivo", "Inter", sans-serif', fontWeight: 900, letterSpacing: '-0.01em' }
 export const SERIF = { fontFamily: '"Instrument Serif", Georgia, serif', fontStyle: 'italic' }
 export const MONO = { fontFamily: '"Inter", system-ui, sans-serif' }

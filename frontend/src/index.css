@@ -30,9 +30,11 @@
    tokens `academy` dans l'application — aucun composant à modifier.
    ═══════════════════════════════════════════════════════════ */
 :root {
-  --academy-primary: 169 50 50;      /* #a93232 */
-  --academy-light: 210 91 91;        /* #d25b5b */
-  --academy-dark: 125 31 31;         /* #7d1f1f */
+  /* Accent noir, et non plus rouge : le rouge marquait tout, donc plus rien.
+     Le noir laisse la couleur aux photos et aux prix barrés. */
+  --academy-primary: 26 24 18;       /* #1a1812 — encre, presque noir */
+  --academy-light: 74 69 57;         /* #4a4539 — survol, un cran plus clair */
+  --academy-dark: 10 9 6;            /* #0a0906 — appui */
   --academy-surface: 241 245 247;    /* #f1f5f7 */
   --academy-surface-dark: 231 238 242; /* #e7eef2 */
   --academy-text: 23 23 23;          /* #171717 */
@@ -494,12 +496,12 @@ section {
 .billet-reserver {
   position: relative;
   overflow: hidden;
-  box-shadow: 0 6px 22px -8px rgba(192, 57, 47, 0.75);
+  box-shadow: 0 6px 22px -8px rgba(26, 24, 18, 0.75);
   transition: filter 0.2s ease, box-shadow 0.2s ease;
 }
 .billet-reserver:hover {
   filter: brightness(1.08);
-  box-shadow: 0 8px 26px -8px rgba(192, 57, 47, 0.9);
+  box-shadow: 0 8px 26px -8px rgba(26, 24, 18, 0.9);
 }
 .billet-reserver::after {
   content: '';

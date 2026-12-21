@@ -187,7 +187,7 @@ export default function StandardPlayer({ url, className = '', title = 'Vidéo', 
 
   // Custom styling pour matcher l'identité visuelle de la plateforme (variables Plyr)
   const containerStyle = {
-    '--plyr-color-main': 'var(--clr-primary, #a93232)', // Couleur primaire de l'académie
+    '--plyr-color-main': 'var(--clr-primary, #1a1812)', // Couleur primaire de l'académie
     '--plyr-video-control-color': 'rgba(255, 255, 255, 0.8)',
     '--plyr-video-control-color-hover': '#ffffff',
     '--plyr-video-controls-background': 'linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.85))',
