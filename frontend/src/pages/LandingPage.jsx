@@ -19,7 +19,6 @@ import Galerie from '../components/Galerie'
 import InstagramFeed from '../components/InstagramFeed'
 import Productions from '../components/Productions'
 import Clients from '../components/Clients'
-import PresentationReel from '../components/PresentationReel'
 import IntroVideoModal from '../components/IntroVideoModal'
 import UniversalVideoPlayer from '../components/UniversalVideoPlayer'
 import Logo from '../components/Logo'
@@ -181,9 +180,7 @@ export default function LandingPage() {
                   (dont le texte s'adresse à l'admin, pas au visiteur). */}
               <div className="relative max-w-xl mx-auto lg:mr-0">
                 <div className="absolute -inset-8 rounded-full text-academy-primary/20 dark:text-academy-primary/[0.07] pointer-events-none select-none z-0 glow-blob" />
-                {siteSettings.inPerson?.enabled ? (
-                  <div className="relative z-10"><PresentationReel /></div>
-                ) : /^\/[^/].*\.(mp4|webm)$/i.test(siteSettings.introVideoUrl || '') ? (
+                {/^\/[^/].*\.(mp4|webm)$/i.test(siteSettings.introVideoUrl || '') ? (
                   <video
                     src={siteSettings.introVideoUrl}
                     poster={siteSettings.introVideoUrl.replace(/\.(mp4|webm)$/i, '-poster.jpg')}
