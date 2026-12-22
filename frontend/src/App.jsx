@@ -23,7 +23,6 @@ import ReserveCTA from './components/ReserveCTA'
 import ClickTracker from './components/ClickTracker'
 import FacebookPixel from './components/FacebookPixel'
 import CookieBanner from './components/CookieBanner'
-import WelcomeMessage from './components/WelcomeMessage'
 import { Loader } from 'lucide-react'
 import { useSiteSettings } from './context/SiteSettingsContext'
 import { useSocket } from './context/SocketContext'
@@ -194,9 +193,6 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
-
-          {/* Message d'accueil (5 s) */}
-          <WelcomeMessage />
 
           {/* Cookie Consent Banner — désactivable depuis l'administration */}
           {settings?.modules?.cookieBannerEnabled === true && <CookieBanner />}
