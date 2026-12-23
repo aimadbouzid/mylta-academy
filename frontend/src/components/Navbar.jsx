@@ -9,7 +9,6 @@ import api from '../api/axios'
 
 import Logo from './Logo'
 import LoginModal from './LoginModal'
-import TopBanner from './TopBanner'
 
 export default function Navbar({ onLoginClick }) {
   const { user, isAuthenticated, isAdmin, isInstructor, logout } = useAuth()
@@ -129,9 +128,6 @@ export default function Navbar({ onLoginClick }) {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-[100] pointer-events-none flex flex-col transition-all duration-500">
-      <div className="pointer-events-auto">
-        <TopBanner />
-      </div>
 
       <div className="w-full pointer-events-none">
         <nav className={`pointer-events-auto w-full bg-white dark:bg-academy-surface border-b border-academy-border transition-shadow duration-300 relative ${scrolled ? 'shadow-[0_6px_20px_-12px_rgba(0,0,0,0.18)]' : ''}`}>

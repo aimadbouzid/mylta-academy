@@ -19,7 +19,6 @@ import Toast from './components/Toast'
 import ProtectedAdminRoute from './pages/ProtectedAdminRoute'
 import NotFoundPage from './components/NotFoundPage'
 import WhatsAppButton from './components/WhatsAppButton'
-import ReserveCTA from './components/ReserveCTA'
 import ClickTracker from './components/ClickTracker'
 import FacebookPixel from './components/FacebookPixel'
 import CookieBanner from './components/CookieBanner'
@@ -199,11 +198,9 @@ export default function App() {
 
           {/* WhatsApp Button */}
           {!(pathname.startsWith('/admin') || pathname.startsWith('/instructor')) && (
-            <WhatsAppButton raised={settings?.inPerson?.enabled !== false} />
+            <WhatsAppButton />
           )}
 
-          {/* Bouton de réservation, sur tout le site */}
-          <ReserveCTA />
 
           {/* Système de notifications toast — global */}
           <Toast />

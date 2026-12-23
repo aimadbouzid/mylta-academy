@@ -5,7 +5,6 @@ import {
   Users, BookOpen, TrendingUp, ChevronRight, Sparkles, ChevronDown, ExternalLink,
   Instagram, Facebook, Download
 } from 'lucide-react'
-import { usePauseHorsEcran } from '../hooks/usePauseHorsEcran'
 import Navbar from '../components/Navbar'
 import SEOHead from '../components/SEOHead'
 import CourseCard from '../components/CourseCard'
@@ -37,7 +36,7 @@ export default function LandingPage() {
   const { isAuthenticated } = useAuth()
   // Le bandeau des avis tourne sans fin : inutile tant qu'il est hors écran.
   const pisteAvis = useRef(null)
-  usePauseHorsEcran(pisteAvis)
+  const [avisIdx, setAvisIdx] = useState(0)
   const { t, currentLang } = useLanguage()
   const { courses, loading, error, refetch } = useCourses({})
   const [loginOpen,   setLoginOpen]   = useState(false)
@@ -99,7 +98,7 @@ export default function LandingPage() {
         <Navbar onLoginClick={() => setLoginOpen(true)} />
 
         {/* HERO SECTION */}
-        <section className="relative pt-32 sm:pt-40 lg:pt-44 pb-12 lg:pb-20">
+        <section className="relative pt-28 sm:pt-32 lg:pt-36 pb-12 lg:pb-20">
           <div className="section-container relative flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
             <div className="flex-1 text-center lg:text-left">
 
@@ -139,25 +138,6 @@ export default function LandingPage() {
                 </a>
               </div>
 
-              {/* Moyens de paiement : simple mention en ligne.
-                  Doit refléter les moyens réellement acceptés (cf. sous-titre
-                  et PaymentModal) : Edahabia et CIB passent par Chargily. */}
-              <div className="hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1.5">
-                <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-academy-textMain/55">
-                  <CreditCard size={14} />
-                  {t('landing.local_payment')}
-                </span>
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-1">
-                  {['Edahabia', 'CIB', 'CCP', 'BaridiMob', 'RedotPay'].map(label => (
-                    <span
-                      key={label}
-                      className="rounded-md border border-academy-border bg-academy-surfaceDark px-2.5 py-1 text-[13px] font-semibold text-academy-textMain/80"
-                    >
-                      {label}
-                    </span>
-                  ))}
-                </div>
-              </div>
             </div>
             
             <div className="flex-1 w-full">
@@ -200,40 +180,18 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
+          <div className="section-container mt-14 lg:mt-20">
+            <a href="#testimonials" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[15px] text-[#4f4f4f] dark:text-academy-textMain/70 hover:text-academy-textMain">
+              <span className="flex gap-0.5 text-academy-primary" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map(i => <Star key={i} size={20} fill="currentColor" strokeWidth={0} />)}
+              </span>
+              <span>Plus de 170 personnes formées · {allReviews.length} avis d'étudiants</span>
+            </a>
+          </div>
         </section>
 
         <Clients />
 
-        {siteSettings.contest?.enabled && !(siteSettings.contest.endDate && siteSettings.contest.endDate < new Date().toISOString().slice(0, 10)) && (
-          <section className="section-container pt-4">
-            <Link to="/concours" className="group relative flex max-w-3xl lg:max-w-none mx-auto card-academy overflow-hidden">
-              <span className="flex-1 min-w-0 flex items-center justify-between gap-3 px-5 py-4">
-                <span className="min-w-0">
-                  <span className="block font-bold text-base sm:text-lg leading-tight text-academy-textMain">{siteSettings.contest.title}</span>
-                  <span className="block text-xs text-academy-textMain/55 mt-0.5">Présentiel ou en ligne · tirage au sort</span>
-                </span>
-                <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-academy-primary text-academy-onPrimary px-4 py-2 text-[14px] font-bold group-hover:bg-academy-light transition-colors">Participer <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /></span>
-              </span>
-            </Link>
-          </section>
-        )}
-
-        {/* Formations gratuites au club scientifique de l'université de Béjaïa :
-            un seul lien à partager au club, qui mène à l'inscription.
-            Masqué tant que « Bandeau université » est coupé dans les réglages. */}
-        {siteSettings.modules?.clubBannerEnabled === true && (
-        <section className="section-container pt-4">
-          <Link to="/club" className="group relative flex max-w-3xl lg:max-w-none mx-auto card-academy overflow-hidden">
-            <span className="flex-1 min-w-0 flex items-center justify-between gap-3 px-5 py-4">
-              <span className="min-w-0">
-                <span className="block font-bold text-base sm:text-lg leading-tight text-academy-textMain">Formations gratuites à l'université de Béjaïa</span>
-                <span className="block text-xs text-academy-textMain/55 mt-0.5">Club scientifique · Targa Ouzemmour</span>
-              </span>
-              <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-academy-primary text-academy-onPrimary px-4 py-2 text-[14px] font-bold group-hover:bg-academy-light transition-colors">M'inscrire <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /></span>
-            </span>
-          </Link>
-        </section>
-        )}
 
         {/* Le présentiel a déjà son annonce en tête : ici, seulement les autres formules. */}
         <FormationsHub coaching={siteSettings.coaching} express={siteSettings.express} />
@@ -287,41 +245,41 @@ export default function LandingPage() {
             <p>{t('landing.reviews_desc')}</p>
           </div>
 
-          <div className="relative w-full overflow-hidden py-4">
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-academy-surface to-transparent z-10" />
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-academy-surface to-transparent z-10" />
-
-            <div ref={pisteAvis} className="animate-marquee-track flex gap-3 px-4">
-              {[...allReviews, ...allReviews].map((testimonial, idx) => (
-                <div key={idx} className="card-academy p-5 w-[260px] sm:w-[320px] flex-shrink-0 group">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[12px] font-semibold text-academy-textMain/55">
-                      {t('landing.student_review')}
-                    </span>
+          <div className="section-container">
+            <div ref={pisteAvis}
+                 onScroll={(e) => { const el = e.currentTarget; const w = el.firstChild?.offsetWidth || 1; setAvisIdx(Math.round(el.scrollLeft / (w + 24))) }}
+                 className="flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2">
+              {allReviews.map((testimonial, idx) => (
+                <article key={idx} className="snap-start shrink-0 w-[85%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)] flex flex-col">
+                  <div className="relative aspect-[16/9] rounded-2xl bg-academy-primary/10 flex items-center justify-center">
+                    <span className="w-16 h-16 rounded-full bg-academy-primary text-white flex items-center justify-center text-[26px] font-bold">{testimonial.avatar}</span>
                     {!testimonial.visitor && (
-                      <span className="text-[8px] font-bold text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-500/15 px-1.5 py-0.5 rounded-full border border-green-200 dark:border-green-500/25">
-                        {t('landing.verified')}
-                      </span>
+                      <span className="absolute top-3 left-3 rounded-md bg-white px-2 py-0.5 text-[12px] font-bold text-academy-textMain">{t('landing.verified')}</span>
                     )}
                   </div>
-
-                  <p className="text-academy-textMain/80 text-[14px] leading-relaxed mb-4">
-                    &quot;{testimonial.text}&quot;
+                  <p className="mt-4 text-[16px] font-bold leading-snug text-academy-textMain">&quot;{testimonial.text}&quot;</p>
+                  <p className="mt-2 text-[15px] font-bold text-academy-primary underline underline-offset-4 decoration-2">
+                    {testimonial.name}{testimonial.role ? ` · ${testimonial.role}` : ''}
                   </p>
-
-                  <div className="pt-2.5 border-t border-academy-border flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-9 h-9 rounded-full bg-academy-surfaceDark border border-academy-border flex items-center justify-center text-academy-textMain font-bold text-[13px]">
-                        {testimonial.avatar}
-                      </div>
-                      <div>
-                        <p className="text-academy-textMain font-bold text-sm">{testimonial.name}</p>
-                        <p className="text-academy-textMain/55 text-xs">{testimonial.role}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                </article>
               ))}
+            </div>
+
+            <div className="mt-8 flex items-center justify-center gap-6">
+              <div className="hidden sm:flex items-center gap-2">
+                {allReviews.map((_, i) => (
+                  <span key={i} className={`h-2 w-2 rounded-full ${i === avisIdx ? 'bg-academy-textMain' : 'bg-academy-border'}`} />
+                ))}
+              </div>
+              <div className="flex gap-2">
+                {[-1, 1].map(dir => (
+                  <button key={dir} type="button" aria-label={dir < 0 ? 'Avis précédents' : 'Avis suivants'}
+                          onClick={() => { const el = pisteAvis.current; if (el) el.scrollBy({ left: dir * ((el.firstChild?.offsetWidth || 300) + 24), behavior: 'smooth' }) }}
+                          className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${dir > 0 ? 'bg-academy-primary text-white hover:bg-academy-light' : 'bg-academy-surfaceDark text-academy-textMain/50 hover:text-academy-textMain'}`}>
+                    <ArrowRight size={20} className={dir < 0 ? 'rotate-180' : ''} />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
           <div className="section-container text-center mt-6">
@@ -339,6 +297,37 @@ export default function LandingPage() {
         </section>
 
         <Productions productions={siteSettings.productions} />
+
+        {siteSettings.contest?.enabled && !(siteSettings.contest.endDate && siteSettings.contest.endDate < new Date().toISOString().slice(0, 10)) && (
+          <section className="section-container pt-4">
+            <Link to="/concours" className="group relative flex max-w-3xl lg:max-w-none mx-auto card-academy overflow-hidden">
+              <span className="flex-1 min-w-0 flex items-center justify-between gap-3 px-5 py-4">
+                <span className="min-w-0">
+                  <span className="block font-bold text-base sm:text-lg leading-tight text-academy-textMain">{siteSettings.contest.title}</span>
+                  <span className="block text-xs text-academy-textMain/55 mt-0.5">Présentiel ou en ligne · tirage au sort</span>
+                </span>
+                <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-academy-primary text-academy-onPrimary px-4 py-2 text-[14px] font-bold group-hover:bg-academy-light transition-colors">Participer <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /></span>
+              </span>
+            </Link>
+          </section>
+        )}
+
+        {/* Formations gratuites au club scientifique de l'université de Béjaïa :
+            un seul lien à partager au club, qui mène à l'inscription.
+            Masqué tant que « Bandeau université » est coupé dans les réglages. */}
+        {siteSettings.modules?.clubBannerEnabled === true && (
+        <section className="section-container pt-4">
+          <Link to="/club" className="group relative flex max-w-3xl lg:max-w-none mx-auto card-academy overflow-hidden">
+            <span className="flex-1 min-w-0 flex items-center justify-between gap-3 px-5 py-4">
+              <span className="min-w-0">
+                <span className="block font-bold text-base sm:text-lg leading-tight text-academy-textMain">Formations gratuites à l'université de Béjaïa</span>
+                <span className="block text-xs text-academy-textMain/55 mt-0.5">Club scientifique · Targa Ouzemmour</span>
+              </span>
+              <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-academy-primary text-academy-onPrimary px-4 py-2 text-[14px] font-bold group-hover:bg-academy-light transition-colors">M'inscrire <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /></span>
+            </span>
+          </Link>
+        </section>
+        )}
 
         <section className="py-20 lg:py-28 text-center">
           <div className="section-container">
@@ -407,6 +396,7 @@ export default function LandingPage() {
           
           <div className="section-container flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-academy-border/60 text-xs font-medium text-academy-textMain/40">
             <p>© {new Date().getFullYear()} Mylta Academy. {t('common.all_rights')}</p>
+            <p className="inline-flex items-center gap-1.5"><CreditCard size={13} /> {t('landing.local_payment')} Edahabia · CIB · CCP · BaridiMob · RedotPay</p>
             <div className="flex gap-6">
               <Link to="/terms" className="hover:text-academy-textMain transition-colors">{t('landing.terms')}</Link>
               <Link to="/privacy" className="hover:text-academy-textMain transition-colors">{t('landing.privacy')}</Link>
