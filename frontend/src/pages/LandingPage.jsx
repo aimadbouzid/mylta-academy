@@ -30,6 +30,7 @@ import { useLanguage } from '../context/LanguageContext'
 import api from '../api/axios'
 import ReviewModal from '../components/ReviewModal'
 import WelcomeChoice from '../components/WelcomeChoice'
+import { Portable } from '../components/Ecran'
 import { testimonialsData } from '../data/testimonialsData'
 
 export default function LandingPage() {
@@ -163,15 +164,17 @@ export default function LandingPage() {
               {/* Vidéo de présentation à côté du texte. Rien tant que les
                   réglages ne sont pas chargés, plutôt que l'état vide du
                   lecteur (dont le texte s'adresse à l'admin, pas au visiteur). */}
-              <div className="relative max-w-xl mx-auto lg:mr-0">
+              <div className="relative max-w-[560px] mx-auto lg:mr-[3%] px-[4%] lg:px-0">
                 {/^\/[^/].*\.(mp4|webm)$/i.test(siteSettings.introVideoUrl || '') ? (
-                  <video
-                    src={siteSettings.introVideoUrl}
-                    poster={siteSettings.introVideoUrl.replace(/\.(mp4|webm)$/i, '-poster.jpg')}
-                    autoPlay muted loop playsInline
-                    aria-label="Vidéo de présentation Mylta Academy"
-                    className="relative w-full aspect-video rounded-2xl shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] bg-black object-cover"
-                  />
+                  <Portable>
+                    <video
+                      src={siteSettings.introVideoUrl}
+                      poster={siteSettings.introVideoUrl.replace(/\.(mp4|webm)$/i, '-poster.jpg')}
+                      autoPlay muted loop playsInline
+                      aria-label="Vidéo de présentation Mylta Academy"
+                      className="absolute inset-0 w-full h-full bg-black object-cover"
+                    />
+                  </Portable>
                 ) : siteSettings.introVideoUrl && (
                   <div className="relative z-10">
                     <UniversalVideoPlayer
@@ -198,8 +201,6 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
-
-        <FormationAd inPerson={siteSettings.inPerson} />
 
         <Clients />
 
@@ -236,6 +237,8 @@ export default function LandingPage() {
 
         {/* Le présentiel a déjà son annonce en tête : ici, seulement les autres formules. */}
         <FormationsHub coaching={siteSettings.coaching} express={siteSettings.express} />
+
+        <FormationAd inPerson={siteSettings.inPerson} />
 
         <Galerie />
 
@@ -278,15 +281,15 @@ export default function LandingPage() {
         </section>
 
         {/* TESTIMONIALS */}
-        <section id="testimonials" className="py-16 lg:py-24 bg-academy-surfaceDark overflow-hidden relative">
+        <section id="testimonials" className="py-16 lg:py-24 overflow-hidden relative">
           <div className="section-container section-head mb-10 lg:mb-12">
             <h2>{t('landing.students_reviews')} {t('landing.students')}</h2>
             <p>{t('landing.reviews_desc')}</p>
           </div>
 
           <div className="relative w-full overflow-hidden py-4">
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-academy-surfaceDark to-transparent z-10" />
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-academy-surfaceDark to-transparent z-10" />
+            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-academy-surface to-transparent z-10" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-academy-surface to-transparent z-10" />
 
             <div ref={pisteAvis} className="animate-marquee-track flex gap-3 px-4">
               {[...allReviews, ...allReviews].map((testimonial, idx) => (
@@ -337,9 +340,19 @@ export default function LandingPage() {
 
         <Productions productions={siteSettings.productions} />
 
+        <section className="py-20 lg:py-28 text-center">
+          <div className="section-container">
+            <h2 className="text-[28px] sm:text-[36px] lg:text-[40px] font-bold leading-[1.2] text-academy-textMain">Commencez votre première formation</h2>
+            <div className="mt-8 flex flex-col xs:flex-row gap-3 justify-center">
+              <Link to="/courses" className="btn-primary text-[17px] px-6 py-3.5">{t('landing.discover_courses')}</Link>
+              <a href="/guide-aimad-bouzidi.pdf" download className="btn-outline text-[17px] px-6 py-[calc(0.875rem-2px)]">{t('landing.download_guide')}</a>
+            </div>
+          </div>
+        </section>
+
 
         {/* FOOTER */}
-        <footer className="border-t border-academy-border pt-16 pb-24 sm:pb-10 bg-academy-surfaceDark">
+        <footer className="border-t border-academy-border pt-16 pb-24 sm:pb-10">
           <div className="section-container grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
             <div className="space-y-4">
               <div className="flex items-center gap-2">

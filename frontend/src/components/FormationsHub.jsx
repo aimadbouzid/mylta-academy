@@ -24,22 +24,22 @@ const hourShort = (t) => (t || '').replace(/^0/, '').replace(':00', 'h').replace
 // cartes partagent désormais le même habillage neutre.
 function Card({ ModeIcon, mode, aside, title, text, facts, next, nextLabel = 'Prochaine', to, cta, image, fallback, badge }) {
   return (
-    <Link to={to} className="group card-academy flex flex-col overflow-hidden hover:-translate-y-0.5">
-      <span className="relative block aspect-[16/10] overflow-hidden bg-academy-surfaceDark">
+    <Link to={to} className="group flex flex-col">
+      <span className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-academy-border">
         <img src={image} alt="" loading="lazy" decoding="async"
              onError={(e) => { if (fallback && !e.currentTarget.dataset.repli) { e.currentTarget.dataset.repli = '1'; e.currentTarget.src = fallback } }}
              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
         {badge && <span className="absolute top-3 left-3 rounded-md bg-white px-2 py-0.5 text-[12px] font-bold text-academy-textMain shadow-sm">{badge}</span>}
       </span>
 
-      <span className="flex-1 flex flex-col p-5 sm:p-6">
+      <span className="flex-1 flex flex-col pt-4">
         <span className="flex items-center gap-1.5 text-[13px] font-semibold text-academy-textMain/60">
           <ModeIcon size={15} /> {mode}{aside ? ` · ${aside}` : ''}
         </span>
-        <span className="mt-2 block text-[20px] sm:text-[22px] font-bold leading-snug text-academy-textMain">{title}</span>
+        <span className="mt-1.5 block text-[18px] font-bold leading-snug text-academy-textMain">{title}</span>
         {text && <span className="mt-1.5 block text-[15px] leading-relaxed text-academy-textMain/70">{text}</span>}
 
-        <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[15px] text-academy-textMain/75">
+        <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[14px] text-[#4f4f4f] dark:text-academy-textMain/75">
           {facts.map(([label, value, Icon]) => (
             <span key={label} className="inline-flex items-center gap-1.5">
               <Icon size={15} className="text-academy-textMain/50" aria-hidden="true" />
@@ -50,7 +50,7 @@ function Card({ ModeIcon, mode, aside, title, text, facts, next, nextLabel = 'Pr
         </span>
         {next && <span className="mt-2 block text-[14px] text-academy-textMain/60">{nextLabel} : <span className="font-semibold text-academy-textMain">{next}</span></span>}
 
-        <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-[15px] font-bold text-academy-primary underline-offset-4 group-hover:underline">
+        <span className="mt-auto pt-3 inline-flex items-center gap-1.5 text-[15px] font-bold text-academy-primary underline underline-offset-4 decoration-2">
           {cta} <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
         </span>
       </span>
@@ -123,7 +123,7 @@ export default function FormationsHub({ coaching, inPerson, express }) {
           <h2>Choisissez votre façon d'apprendre</h2>
           <p>En ligne avec un coach, ou en présentiel à Béjaïa.</p>
         </div>
-        <div className={`grid gap-6 mx-auto ${cards.length === 1 ? 'max-w-md' : cards.length === 2 ? 'sm:grid-cols-2 max-w-4xl' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>{cards}</div>
+        <div className={`grid gap-8 mx-auto ${cards.length === 1 ? 'max-w-md' : cards.length === 2 ? 'sm:grid-cols-2 max-w-4xl' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>{cards}</div>
       </div>
     </section>
   )

@@ -102,7 +102,7 @@ function Row({ items }) {
         <div className={`flex gap-3 ${montrerGeste ? 'geste-glisser' : ''}`}>
         {visibles.map(item => (
           <article key={item.src} className="shrink-0 w-[118px] sm:w-[150px] snap-start">
-            <div className="rounded-xl overflow-hidden border border-academy-border bg-black aspect-[9/16]">
+            <div className="rounded-lg overflow-hidden bg-black aspect-[9/16]">
               {item.type === 'video' ? (
                 <ReelPlayer src={item.src} poster={item.poster} className="w-full h-full" />
               ) : (
@@ -128,7 +128,7 @@ function Row({ items }) {
           au-delà de l'écran, au lieu de s'arrêter net sur une vignette coupée. */}
       <span aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 right-0 w-10 transition-opacity duration-300
-                        bg-gradient-to-l from-academy-surface to-transparent
+                        bg-gradient-to-l from-academy-surfaceDark to-transparent
                         ${ends.end ? 'opacity-0' : 'opacity-100'}`} />
 
       {/* Flèches à la souris : au doigt, on fait simplement glisser. */}
@@ -163,8 +163,10 @@ export default function Galerie() {
       </div>
 
       {/* Les barres débordent volontairement de la colonne : on sent qu'il y en a plus. */}
-      <div className="mt-10 space-y-3 ps-4 sm:ps-6 lg:ps-[max(2rem,calc((100%_-_80rem)/2_+_2rem))]">
-        {rows.map((items, i) => <Row key={i} items={items} />)}
+      <div className="section-container mt-10">
+        <div className="rounded-3xl bg-academy-surfaceDark py-6 sm:py-8 ps-4 sm:ps-8 space-y-3 overflow-hidden">
+          {rows.map((items, i) => <Row key={i} items={items} />)}
+        </div>
       </div>
 
       <div className="section-container text-center">

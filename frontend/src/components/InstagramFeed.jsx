@@ -49,23 +49,23 @@ export default function InstagramFeed({ instagram }) {
         </div>
 
         {shown.length > 2 && (
-          <div className="mt-8 flex justify-center gap-1.5 overflow-x-auto hide-scrollbar">
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
             {shown.map(t => (
               <button key={t.id} type="button" onClick={() => setTag(t.id)}
-                      className={`shrink-0 px-3 py-1.5 rounded-full text-[13px] font-bold border transition-colors ${
-                        tag === t.id ? 'bg-academy-textMain text-academy-surface border-academy-textMain'
-                                     : 'border-academy-border text-academy-textMain/65 hover:border-academy-textMain/40'}`}>
+                      className={`shrink-0 px-5 py-3 rounded-lg text-[16px] font-semibold transition-colors ${
+                        tag === t.id ? 'bg-academy-primary/10 text-academy-primary'
+                                     : 'bg-[#ececec] dark:bg-academy-surface text-academy-textMain hover:bg-[#e2e2e2]'}`}>
                 {t.label}
               </button>
             ))}
           </div>
         )}
 
-        <div ref={rangee} className="mt-4 flex gap-3 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1">
+        <div ref={rangee} className="mt-10 flex gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1">
           {posts.slice(0, limite).map(p => (
             <a key={p.code} href={`https://www.instagram.com/p/${p.code}/`} target="_blank" rel="noopener noreferrer"
-               className="group snap-start shrink-0 w-[150px] sm:w-[185px]">
-              <div className="relative rounded-xl overflow-hidden border border-academy-border bg-black aspect-[9/16]">
+               className="group snap-start shrink-0 w-[62%] sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-3.75rem)/4)]">
+              <div className="relative rounded-lg overflow-hidden bg-black aspect-[9/16] shadow-[0_10px_30px_-15px_rgba(0,0,0,0.35)]">
                 <img src={`/instagram/${p.code}.jpg`} alt={`Publication de @${p.account || instagram.account}`}
                      loading="lazy" decoding="async"
                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
@@ -77,7 +77,7 @@ export default function InstagramFeed({ instagram }) {
                 </div>
               </div>
               {p.tag && TAG_LABEL[p.tag] && (
-                <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.12em] text-academy-primary">{TAG_LABEL[p.tag]}</p>
+                <p className="mt-3 text-[15px] font-bold text-academy-textMain">{TAG_LABEL[p.tag]}</p>
               )}
             </a>
           ))}

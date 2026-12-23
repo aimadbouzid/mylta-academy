@@ -14,14 +14,13 @@ export default function Clients() {
   if (!CLIENTS.length) return null
 
   return (
-    <section className="py-12 lg:py-16">
+    <section className="pt-4 pb-16 lg:pb-24">
       <div className="section-container">
-        <div className="section-head">
-          <h2>{CLIENTS.length} entreprises nous ont confié leurs vidéos</h2>
-          <p>Hôtels, agences de voyage, promotion immobilière, commerces. C'est ce travail que nous enseignons.</p>
-        </div>
+        <h2 className="text-center text-[18px] font-bold text-academy-textMain">
+          Ils nous font confiance : {CLIENTS.length} entreprises nous ont confié leurs vidéos
+        </h2>
 
-      <div className="mt-8 py-8 rounded-2xl bg-academy-surfaceDark bandeau-clients">
+      <div className="mt-6 py-8 rounded-2xl bg-academy-surfaceDark bandeau-clients">
         <div ref={piste} className="bandeau-clients-piste">
           {[0, 1].map(copie => (
             <ul key={copie} aria-hidden={copie === 1} className="flex items-center gap-4 sm:gap-7 pe-4 sm:pe-7 shrink-0">

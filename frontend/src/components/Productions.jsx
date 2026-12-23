@@ -12,7 +12,7 @@ export default function Productions({ productions }) {
   if (!productions?.enabled || !posts.length) return null
 
   return (
-    <section className="py-16 lg:py-24">
+    <section className="py-16 lg:py-24 bg-academy-surfaceDark">
       <div className="section-container">
         <div className="flex flex-col items-center gap-4">
           <div className="section-head">
@@ -25,20 +25,21 @@ export default function Productions({ productions }) {
           </a>
         </div>
 
-        <div ref={rangee} className="mt-8 flex gap-3 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1">
+        <div ref={rangee} className="mt-10 flex gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1">
           {posts.slice(0, limite).map(p => (
             <a key={p.code} href={`https://www.instagram.com/reel/${p.code}/`} target="_blank" rel="noopener noreferrer"
-               className="group snap-start shrink-0 w-[150px] sm:w-[185px]">
-              <div className="relative rounded-xl overflow-hidden border border-academy-border bg-black aspect-[9/16]">
+               className="group snap-start shrink-0 w-[80%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+              <div className="relative rounded-2xl overflow-hidden bg-black aspect-[4/5]">
                 <img src={`/productions/${p.code}.jpg`} alt={`Production de @${p.account}`}
                      loading="lazy" decoding="async"
                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-                <div className="absolute inset-x-0 bottom-0 p-2.5 pt-10 bg-gradient-to-t from-black/85 to-transparent">
-                  <p className="flex items-center gap-1 text-[12px] font-bold text-white">
-                    <Instagram size={12} className="shrink-0" /> @{p.account}
+                <div className="absolute inset-x-0 bottom-0 p-5 pt-24 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+                  <p className="text-[18px] font-bold leading-snug text-white">Production pour un client</p>
+                  <p className="mt-2 flex items-center gap-1.5 text-[14px] text-white/85">
+                    <Instagram size={14} className="shrink-0" /> @{p.account}
                   </p>
                 </div>
-                <ArrowUpRight size={16} className="absolute top-2 right-2 text-white/70" />
+                <ArrowUpRight size={18} className="absolute top-3 right-3 text-white/80" />
               </div>
             </a>
           ))}
