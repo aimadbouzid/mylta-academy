@@ -9,7 +9,7 @@
 export const PAPIER = '#ffffff'
 export const ENCRE = '#333333'
 // Couleur d'appui : l'accent noir du reste du site.
-export const ROUGE = '#029c91'
+export const ROUGE = '#1a1812'
 
 export const TRAME = 'none'
 

@@ -55,7 +55,7 @@ export default function TopBanner() {
   }
 
   return (
-    <div className="w-full flex justify-center bg-[#029c91] z-50 pointer-events-none overflow-hidden">
+    <div className="w-full flex justify-center bg-[#1a1812] z-50 pointer-events-none overflow-hidden">
       <div className="w-full max-w-7xl h-[34px] sm:h-[38px] text-white flex items-center relative pointer-events-auto group overflow-hidden">
 
         {/* Background Text Layer (Spans full width for true marquee) */}
@@ -97,7 +97,7 @@ export default function TopBanner() {
           {config.linkUrl && config.linkText && (
             <Link 
               to={config.linkUrl}
-              className="pointer-events-auto inline-flex items-center gap-1.5 bg-white text-[#029c91] px-2.5 sm:px-3 py-1 rounded-md text-[11px] sm:text-[12px] font-bold hover:bg-gray-100 transition-colors whitespace-nowrap"
+              className="pointer-events-auto inline-flex items-center gap-1.5 bg-white text-[#1a1812] px-2.5 sm:px-3 py-1 rounded-md text-[11px] sm:text-[12px] font-bold hover:bg-gray-100 transition-colors whitespace-nowrap"
             >
               <span className="hidden sm:inline">{config.linkText}</span>
               <span className="inline sm:hidden">Go</span>
