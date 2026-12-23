@@ -35,6 +35,9 @@ echo "[$(date)] 📦 Build du frontend..."
 cd "$APP_DIR/frontend"
 npm ci
 npm run build
+# nginx (gzip_static) envoie ces .gz tels quels au lieu de recompresser chaque
+# fichier à chaque visite.
+find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.svg' -o -name '*.json' -o -name '*.webmanifest' \) -size +1k -exec gzip -9 -k -f {} +
 
 echo "[$(date)] 🔁 Redémarrage du backend (PM2)..."
 pm2 reload "$APP_DIR/deploy/ecosystem.config.js" --update-env

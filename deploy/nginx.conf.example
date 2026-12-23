@@ -9,9 +9,27 @@
 #   - myltaacademy.com / www.myltaacademy.com par le vrai domaine
 #   - les chemins /etc/letsencrypt/... (générés par `certbot --nginx`)
 #
-# Le backend Express sert déjà le build React (backend/server.js sert
-# frontend/dist en production) : nginx n'a PAS besoin de connaître le
-# chemin de build, il proxifie tout vers Node sur 127.0.0.1:3001.
+#   - /var/www/mylta-academy par le dossier réel du dépôt sur le serveur
+#
+# Répartition du travail (tenue en charge) :
+#   - nginx sert lui-même, depuis le disque, les fichiers du build React
+#     (frontend/dist) et les images publiques (backend/uploads/thumbnails,
+#     intro, clubs). Un visiteur demande ~30 fichiers par page : passés par
+#     Node (un seul processus, un seul cœur), ils le saturaient vers 300
+#     visiteurs simultanés.
+#   - Node ne reçoit plus que la page HTML, l'API et le temps réel. Un fichier
+#     absent du disque lui est transmis (@node) : il garde donc ses réponses
+#     404 et le prérendu pour les robots.
+#   - Les dossiers privés (uploads/receipts, uploads/identities) ne sont
+#     JAMAIS servis par nginx : ils passent par Node, qui vérifie les droits.
+
+# Connexions persistantes vers Node : sans ce bloc, nginx ouvre une nouvelle
+# connexion TCP pour chaque requête, et la file d'attente de Node débordait
+# lors d'une arrivée massive de visiteurs.
+upstream mylta_node {
+    server 127.0.0.1:3001;
+    keepalive 64;
+}
 
 # Redirection HTTP → HTTPS
 server {
@@ -51,18 +69,61 @@ server {
     access_log /var/log/nginx/myltaacademy.access.log;
     error_log  /var/log/nginx/myltaacademy.error.log;
 
-    # ─── Assets statiques du build React : cache long, immutables ─────
-    # server.js les sert déjà avec maxAge 1y, mais laisser nginx absorber
-    # ces requêtes évite un aller-retour Node inutile sur chaque asset.
+    root /var/www/mylta-academy/frontend/dist;
+
+    # Compression des fichiers servis par nginx. deploy.sh crée un .gz à côté
+    # de chaque script et feuille de style : gzip_static l'envoie tel quel,
+    # sans recompresser à chaque visite. (Les réponses de Node arrivent déjà
+    # compressées et ne sont pas retouchées.)
+    gzip_static on;
+    gzip_vary on;
+    gzip_comp_level 5;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript application/json image/svg+xml application/manifest+json text/plain;
+
+    # ─── Fichiers du build React au nom unique : cache d'un an ────────
+    # Un en-tête add_header dans un bloc location remplace ceux du bloc
+    # server : HSTS est donc répété dans chaque bloc qui en pose.
     location /assets/ {
-        proxy_pass http://127.0.0.1:3001;
-        proxy_set_header Host $host;
+        try_files $uri @node;
         add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cross-Origin-Resource-Policy "same-site";
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    }
+
+    # ─── Images publiques envoyées depuis l'administration ────────────
+    # Mêmes durées de cache que server.js. Seuls ces trois dossiers sont
+    # ouverts ; tout autre chemin sous /uploads/ passe par Node.
+    location /uploads/thumbnails/ {
+        root /var/www/mylta-academy/backend;
+        try_files $uri @node;
+        add_header Cache-Control "public, max-age=2592000";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cross-Origin-Resource-Policy "same-site";
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    }
+    location ~ ^/uploads/(intro|clubs)/ {
+        root /var/www/mylta-academy/backend;
+        try_files $uri @node;
+        add_header Cache-Control "public, max-age=604800";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cross-Origin-Resource-Policy "same-site";
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    }
+
+    # Le type .webmanifest n'est pas connu du mime.types d'Ubuntu.
+    location = /manifest.webmanifest {
+        default_type application/manifest+json;
+        types { }
+        try_files $uri @node;
+        add_header Cache-Control "no-cache";
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
     }
 
     # ─── Socket.IO : upgrade WebSocket obligatoire ─────────────────────
     location /socket.io/ {
-        proxy_pass http://127.0.0.1:3001;
+        proxy_pass http://mylta_node;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
@@ -77,8 +138,9 @@ server {
     # backend/routes/video.js proxifie Google Drive avec support des
     # requêtes Range. Le buffering nginx casserait le seek vidéo.
     location /api/video/ {
-        proxy_pass http://127.0.0.1:3001;
+        proxy_pass http://mylta_node;
         proxy_http_version 1.1;
+        proxy_set_header Connection "";
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -88,10 +150,43 @@ server {
         proxy_send_timeout 300s;
     }
 
-    # ─── Tout le reste : API + app React (SPA + prerendering SEO) ─────
-    location / {
-        proxy_pass http://127.0.0.1:3001;
+    # Fichiers cachés (.htaccess…) : jamais servis depuis le disque. On les
+    # laisse à Node, qui les ignore, comme avant.
+    location ~ /\. {
+        error_page 418 = @node;
+        return 418;
+    }
+
+    # ─── API : toujours Node, sans passer par le disque ───────────────
+    location /api/ {
+        proxy_pass http://mylta_node;
         proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    # ─── Tout le reste : le fichier s'il existe, sinon Node ───────────
+    # Images, logos, vidéos de la galerie, sw.js : servis depuis le disque,
+    # à revalider à chaque visite (noms fixes) comme le faisait server.js.
+    # « / » et les pages de l'app (/courses, /mission…) ne sont pas des
+    # fichiers : elles vont à Node (index.html, en-têtes de sécurité,
+    # prérendu pour les robots).
+    location / {
+        try_files $uri @node;
+        add_header Cache-Control "no-cache";
+        add_header X-Content-Type-Options "nosniff";
+        add_header Cross-Origin-Resource-Policy "same-site";
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    }
+
+    location @node {
+        proxy_pass http://mylta_node;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;

@@ -64,13 +64,17 @@ if (!fs.existsSync(introDir))  fs.mkdirSync(introDir, { recursive: true })
 if (!fs.existsSync(clubsDir))  fs.mkdirSync(clubsDir, { recursive: true })
 
 // ─── Rate Limiters (tiered by sensitivity) ───────────────────
+// Une salle de formation entière (même Wi-Fi) ou des milliers d'abonnés mobiles
+// (CGNAT) sortent par UNE seule IP : compté par IP à 1000, le plafond bloquait
+// tout le monde dès ~100 visiteurs simultanés. On compte donc par compte quand
+// la personne est connectée, et on laisse une marge large à une IP anonyme.
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 1000,
+  max: (req) => (keyByAccountOrIp(req).startsWith('user:') ? 1000 : 20000),
   message: { error: t('errors.rate_limited', 'fr'), code: 'RATE_LIMITED' },
   standardHeaders: true,
   legacyHeaders: false,
-  keyGenerator: (req) => req.ip, // IP-based
+  keyGenerator: (req) => keyByAccountOrIp(req),
 })
 
 // Compte le quota PAR COMPTE plutôt que par IP : chez les opérateurs mobiles
@@ -99,13 +103,23 @@ const videoLimiter = rateLimit({
   keyGenerator: keyByAccountOrIp,
 })
 
+// Compté par IP ET par action, pour qu'une salle entière (même IP) puisse se
+// connecter ou s'inscrire en même temps :
+//  - /login : seuls les ÉCHECS comptent (100 par IP) ; les connexions réussies
+//    ne consomment rien. Le verrouillage par compte reste la vraie protection.
+//  - /register : 400 par IP ; mots de passe oubliés : 50, comme avant.
+//  - /refresh n'est plus ici : le jeton est impossible à deviner, et 300
+//    personnes connectées derrière une même IP épuisaient le quota à elles seules.
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 50,
+  max: (req) => ({ '/login': 100, '/register': 400 }[req.path.toLowerCase()] || 50),
+  keyGenerator: (req) => `${req.ip}:${req.path.toLowerCase()}`,
+  skipSuccessfulRequests: true,
+  requestWasSuccessful: (req, res) => req.path.toLowerCase() === '/login' && res.statusCode < 400,
   message: { error: t('errors.auth_rate_limited', 'fr'), code: 'AUTH_RATE_LIMITED' },
   skip: (req) => {
     const p = req.path.toLowerCase()
-    return !['/login', '/register', '/refresh', '/forgot-password', '/reset-password'].includes(p)
+    return !['/login', '/register', '/forgot-password', '/reset-password'].includes(p)
   },
 })
 
@@ -398,7 +412,15 @@ app.use('/api/coaching/book', coachingBookLimiter)
 app.use('/api/coaching', apiLimiter, coachingRoutes)
 app.use('/api/in-person/register', coachingBookLimiter)
 app.use('/api/in-person/express/register', coachingBookLimiter)
-app.use('/api/in-person/join', coachingBookLimiter)
+// Rejoindre par QR en salle : toute la promotion scanne en même temps sur le
+// même Wi-Fi, et l'accès est déjà protégé par le code du QR.
+app.use('/api/in-person/join', rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 600,
+  message: { error: 'Trop de tentatives depuis cette connexion. Réessayez plus tard.', code: 'JOIN_RATE_LIMITED' },
+  standardHeaders: true,
+  legacyHeaders: false,
+}))
 app.use('/api/in-person', apiLimiter, inPersonRoutes)
 app.use('/api/reviews', apiLimiter, reviewsRoutes)
 app.use('/api/contest/enter', coachingBookLimiter)
@@ -414,7 +436,7 @@ app.use('/api/club', apiLimiter, clubRoutes)
 // ouverts sans compte.
 const liveLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 60,
+  max: 1200, // toute la salle vote en même temps, souvent derrière une seule IP
   message: { error: 'Trop de requêtes. Réessayez dans un instant.', code: 'LIVE_RATE_LIMITED' },
   standardHeaders: true,
   legacyHeaders: false,
@@ -493,7 +515,9 @@ const { getSettings } = require('./settingsManager')
 // pool de connexions avec un simple script.
 const publicReadLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 120, // un visiteur normal appelle ces routes quelques fois par page
+  // Ces routes sont appelées à chaque page par chaque visiteur : à 120 par IP,
+  // 100 personnes sur le même Wi-Fi étaient refusées en quelques secondes.
+  max: 3000,
   message: { error: t('errors.rate_limited', 'fr'), code: 'RATE_LIMITED' },
   standardHeaders: true,
   legacyHeaders: false,
@@ -754,7 +778,15 @@ async function main() {
     await prisma.$connect()
     console.log('\x1b[32m✅ Prisma connecté\x1b[0m')
 
-    server = app.listen(PORT, () => {
+    // backlog : Node garde par défaut 511 connexions en attente. Lors d'une
+    // arrivée massive, la file débordait et le noyau jetait les nouvelles
+    // connexions, que le client retentait après 1, 3 puis 7 secondes.
+    server = app.listen({ port: PORT, backlog: 4096 }, () => {
+      // nginx réutilise ses connexions vers Node pendant 60 s : Node doit les
+      // garder ouvertes plus longtemps que lui (5 s par défaut), sinon nginx
+      // écrit dans une connexion déjà fermée et le visiteur reçoit une erreur 502.
+      server.keepAliveTimeout = 65000
+      server.headersTimeout = 66000
       const io = initSocket(server, allowedOrigins)
       initLiveNamespace(io)
       initCron()

@@ -28,7 +28,7 @@ module.exports = {
       },
       // Le .env réel est chargé par dotenv dans server.js — PM2 n'a pas besoin
       // de dupliquer les secrets ici.
-      max_memory_restart: '400M',
+      max_memory_restart: '1G', // 400M était atteignable sous forte affluence : PM2 coupait alors tout le monde
       restart_delay: 3000,
       max_restarts: 10,
       min_uptime: '10s',
