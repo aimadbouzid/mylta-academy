@@ -16,7 +16,7 @@ import { useEffect, useRef, useState } from 'react'
 
 // Palette d'encre et de papier, fixe : une BD ne change pas de couleurs.
 const INK = '#15181B'
-const ROUGE = '#1a1812'  // encre noire, alignée sur l'accent du reste du site
+const ROUGE = '#029c91'  // turquoise, aligné sur l'accent du reste du site
 const JAUNE = '#F5C13D'
 const BLEU = '#5B9BD5'
 const PEAU = '#F3C9A4'

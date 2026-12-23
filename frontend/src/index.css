@@ -32,9 +32,9 @@
 :root {
   /* Accent noir, et non plus rouge : le rouge marquait tout, donc plus rien.
      Le noir laisse la couleur aux photos et aux prix barrés. */
-  --academy-primary: 26 24 18;       /* #1a1812 — encre, presque noir */
-  --academy-light: 74 69 57;         /* #4a4539 — survol, un cran plus clair */
-  --academy-dark: 10 9 6;            /* #0a0906 — appui */
+  --academy-primary: 2 156 145;      /* #029c91 — turquoise (réf. LearnWorlds) */
+  --academy-light: 3 133 124;        /* #03857c — survol */
+  --academy-dark: 2 112 105;         /* #027069 — appui */
   /* Fond blanc et bandes #f9f9f9 en alternance, titres anthracite :
      l'aspect épuré des sites de formation en ligne (réf. LearnWorlds). */
   --academy-surface: 255 255 255;    /* #ffffff */

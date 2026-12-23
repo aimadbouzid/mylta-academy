@@ -102,11 +102,11 @@ export default function LandingPage() {
           <div className="section-container relative flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
             <div className="flex-1 text-center lg:text-left">
 
-              <h1 className="text-[32px] sm:text-[44px] lg:text-[52px] font-bold leading-[1.15] mb-5 text-academy-textMain tracking-[-0.01em]">
+              <h1 className="text-[30px] sm:text-[36px] lg:text-[40px] font-bold leading-[1.25] mb-5 text-academy-textMain">
                 {landingData.hero_title ? (
                   <>
                     {landingData.hero_title.split(' ').slice(0, -1).join(' ')}{' '}
-                    <span className="text-gray-900 dark:text-academy-textMain">{landingData.hero_title.split(' ').pop()}</span>
+                    <span className="text-academy-textMain">{landingData.hero_title.split(' ').pop()}</span>
                   </>
                 ) : (
                   <>Les compétences d&apos;aujourd&apos;hui, le succès de <span className="text-gray-900 dark:text-academy-textMain">demain</span></>
@@ -114,7 +114,7 @@ export default function LandingPage() {
               </h1>
 
               {/* Sous-titre */}
-              <p className="text-[17px] sm:text-[19px] lg:text-xl text-academy-textMain/75 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+              <p className="text-[17px] sm:text-[18px] lg:text-[20px] text-[#4f4f4f] dark:text-academy-textMain/75 leading-[1.5] mb-8 max-w-xl mx-auto lg:mx-0">
                 {landingData.hero_subtitle || siteSettings.hero?.subtitle || "L'IA, la vidéo et le web, en pratique. En ligne ou à Béjaïa."}
               </p>
 
