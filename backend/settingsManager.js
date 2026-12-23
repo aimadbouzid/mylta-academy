@@ -111,7 +111,7 @@ const defaultSettings = {
   facebookPixelId: '1111003928482160',
 
   topBanner: {
-    isActive: true,
+    isActive: false, // bandeau coupé : il annonçait la formation en présentiel
     text: "Formation IA & Montage Vidéo à Béjaïa — 3 jours en présentiel, places limitées",
     text2: "Offre de lancement : 15 000 DA au lieu de 35 000 DA, places limitées",
     animation: "marquee",
@@ -350,7 +350,7 @@ const defaultSettings = {
     ],
   },
   inPerson: {
-    enabled: true,
+    enabled: false, // présentiel coupé tant que la date et le lieu ne sont pas fixés
     title: 'Formation IA & Montage Vidéo',
     // Phrase pensée pour un public algérien : le téléphone d'abord (c'est
     // l'outil que tout le monde a déjà), zéro jargon, zéro prérequis.
@@ -539,7 +539,7 @@ function readSettingsFromDisk() {
 // les valeurs par défaut au premier démarrage, donc un simple changement de
 // défaut ne l'atteint pas). Appliqué une fois : le prochain enregistrement admin
 // écrit settingsVersion à jour.
-const SETTINGS_VERSION = 28
+const SETTINGS_VERSION = 29
 const OLD_BANNER_TEXTS = ["🚀 Promo exceptionnelle : -50% sur toutes les formations ! Inscrivez-vous vite."]
 
 function migrateSettings(parsed, merged) {
@@ -705,6 +705,15 @@ function migrateSettings(parsed, merged) {
     if (merged.topBanner?.backgroundColor === 'bg-gradient-to-r from-red-600 to-red-500') {
       merged.topBanner = { ...merged.topBanner, backgroundColor: defaultSettings.topBanner.backgroundColor }
     }
+  }
+
+  if ((parsed.settingsVersion || 1) < 29) {
+    // La date et le lieu de la formation en présentiel ne sont pas encore
+    // décidés : on la retire du site (lien du menu, bouton « Réserver ma
+    // place », encarts) ainsi que le bandeau du haut qui l'annonçait. Rien
+    // n'est effacé : les deux se réactivent depuis l'administration.
+    merged.topBanner = { ...merged.topBanner, isActive: false }
+    merged.inPerson = { ...merged.inPerson, enabled: false }
   }
 
   merged.settingsVersion = SETTINGS_VERSION

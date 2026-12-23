@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import ReelPlayer from './ReelPlayer'
 import { GALERIE } from '../data/galerie'
+import { useSiteSettings } from '../context/SiteSettingsContext'
 
 // Ce qui se passe vraiment en formation : les vidéos tournées sur place, les
 // photos de l'atelier et nos montages CapCut. Tout est muet au départ.
@@ -153,6 +154,8 @@ function Row({ items }) {
 }
 
 export default function Galerie() {
+  // Le lien vers la formation en présentiel disparaît quand elle est coupée.
+  const { settings } = useSiteSettings()
   if (!GALERIE.length) return null
 
   return (
@@ -171,12 +174,14 @@ export default function Galerie() {
         {rows.map((items, i) => <Row key={i} items={items} />)}
       </div>
 
+      {settings?.inPerson?.enabled !== false && (
       <div className="section-container">
         <Link to="/coaching-presentiel"
               className="group mt-8 inline-flex items-center gap-2 text-[15px] font-bold text-academy-textMain border-b-2 border-academy-textMain hover:text-academy-primary hover:border-academy-primary transition-colors">
           Je veux savoir filmer comme ça <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>
+      )}
     </section>
   )
 }

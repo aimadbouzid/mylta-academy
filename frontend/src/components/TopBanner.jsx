@@ -8,7 +8,7 @@ export default function TopBanner() {
     const [config, setConfig] = useState(() => {
     const cached = localStorage.getItem('mylta_topBanner_cache')
     return cached ? JSON.parse(cached) : {
-      isActive: true,
+      isActive: false,
       text: "Formation IA & Montage Vidéo à Béjaïa — 12, 13 et 14 novembre, places limitées",
       icon: "sparkles",
       animation: "marquee",
