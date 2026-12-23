@@ -55,22 +55,26 @@ export default function TopBanner() {
   }
 
   return (
-    <div className="w-full flex justify-center bg-[#1a1812] z-50 pointer-events-none overflow-hidden">
-      <div className="w-full max-w-7xl h-[34px] sm:h-[38px] text-white flex items-center relative pointer-events-auto group overflow-hidden">
+    <div className="w-full px-2 sm:px-4 flex justify-center pt-1.5 sm:pt-2 pb-0 bg-transparent z-50 pointer-events-none overflow-hidden">
+      <div className="w-full max-w-4xl h-[32px] sm:h-[36px] bg-black/90 backdrop-blur-[32px] saturate-[1.2] text-white rounded-full flex items-center shadow-[0_8px_20px_-4px_rgba(0,0,0,0.3)] border border-white/10 relative pointer-events-auto hover:bg-black transition-colors duration-500 group overflow-hidden">
+        
+        {/* Subtle inner highlight */}
+        <div className="absolute inset-0 rounded-full border border-white/5 pointer-events-none mix-blend-overlay"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
 
         {/* Background Text Layer (Spans full width for true marquee) */}
         <div className="absolute inset-0 flex items-center pointer-events-none">
-          <div className={`${config.animation === 'marquee' ? 'animate-marquee-track' : 'w-full flex justify-center'} ${config.animation === 'pulse' ? 'animate-pulse' : ''} text-[12px] sm:text-[13px] font-semibold text-white/95`}>
+          <div className={`${config.animation === 'marquee' ? 'animate-marquee-track' : 'w-full flex justify-center'} ${config.animation === 'pulse' ? 'animate-pulse' : ''} text-[10px] sm:text-[11px] font-bold tracking-wide text-white/90`}>
             
             {/* First sequence */}
             <div className="flex items-center gap-12 px-6 whitespace-nowrap">
               <div className="flex items-center gap-2">
                 {getIcon()}
-                <span>{messages[0]}</span>
+                <span className="drop-shadow-sm tracking-wider uppercase">{messages[0]}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Flame size={14} className="text-orange-400 animate-pulse" />
-                <span>{messages[1]}</span>
+                <span className="drop-shadow-sm tracking-wider uppercase">{messages[1]}</span>
               </div>
             </div>
 
@@ -79,11 +83,11 @@ export default function TopBanner() {
               <div className="flex items-center gap-12 px-6 whitespace-nowrap">
                 <div className="flex items-center gap-2">
                   {getIcon()}
-                  <span>{messages[0]}</span>
+                  <span className="drop-shadow-sm tracking-wider uppercase">{messages[0]}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Flame size={14} className="text-orange-400 animate-pulse" />
-                  <span>{messages[1]}</span>
+                  <span className="drop-shadow-sm tracking-wider uppercase">{messages[1]}</span>
                 </div>
               </div>
             )}
@@ -97,7 +101,7 @@ export default function TopBanner() {
           {config.linkUrl && config.linkText && (
             <Link 
               to={config.linkUrl}
-              className="pointer-events-auto inline-flex items-center gap-1.5 bg-white text-[#1a1812] px-2.5 sm:px-3 py-1 rounded-md text-[11px] sm:text-[12px] font-bold hover:bg-gray-100 transition-colors whitespace-nowrap"
+              className="pointer-events-auto inline-flex items-center gap-1.5 bg-white dark:bg-academy-surfaceDark text-black px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] font-black uppercase tracking-widest hover:scale-105 hover:bg-gray-100 transition-all duration-300 whitespace-nowrap shadow-sm"
             >
               <span className="hidden sm:inline">{config.linkText}</span>
               <span className="inline sm:hidden">Go</span>

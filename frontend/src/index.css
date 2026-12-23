@@ -35,12 +35,10 @@
   --academy-primary: 26 24 18;       /* #1a1812 — encre, presque noir */
   --academy-light: 74 69 57;         /* #4a4539 — survol, un cran plus clair */
   --academy-dark: 10 9 6;            /* #0a0906 — appui */
-  /* Fond blanc et bandes #f9f9f9 en alternance, titres anthracite :
-     l'aspect épuré des sites de formation en ligne (réf. LearnWorlds). */
-  --academy-surface: 255 255 255;    /* #ffffff */
-  --academy-surface-dark: 249 249 249; /* #f9f9f9 — bandes alternées */
-  --academy-text: 51 51 51;          /* #333333 */
-  --academy-border: 229 231 235;     /* #e5e7eb */
+  --academy-surface: 241 245 247;    /* #f1f5f7 */
+  --academy-surface-dark: 231 238 242; /* #e7eef2 */
+  --academy-text: 23 23 23;          /* #171717 */
+  --academy-border: 225 225 225;     /* #e1e1e1 */
   --academy-card: 255 255 255;       /* #ffffff */
   --academy-on-primary: 255 255 255; /* texte posé SUR la couleur de marque */
 
@@ -102,13 +100,13 @@
   body {
     background-color: var(--clr-surface);
     color: var(--clr-text);
-    font-family: 'Figtree', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
   }
 
   [dir="rtl"] body {
-    font-family: 'Figtree', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
   /* Scrollbar */
@@ -173,11 +171,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.5rem;
+  padding: 0.75rem 1.5rem;
   background-color: var(--clr-primary);
   color: var(--clr-on-primary);
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: 9999px;
   border: none;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -190,7 +188,7 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 .btn-primary:active {
-  transform: translateY(1px);
+  transform: scale(0.95);
 }
 
 .btn-outline {
@@ -198,12 +196,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: calc(0.8rem - 2px) 1.5rem;
+  padding: 0.75rem 1.5rem;
   background-color: transparent;
   color: var(--clr-primary);
   font-weight: 700;
-  border-radius: 8px;
-  border: 2px solid var(--clr-primary);
+  border-radius: 9999px;
+  border: 1px solid var(--clr-primary);
   cursor: pointer;
   transition: all 0.3s ease;
   text-decoration: none;
@@ -216,7 +214,7 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 .btn-outline:active {
-  transform: translateY(1px);
+  transform: scale(0.95);
 }
 
 /* Action secondaire (« Continuer sans accepter »…).
@@ -233,7 +231,7 @@
   background-color: rgb(var(--academy-text) / 0.06);
   color: var(--clr-text);
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: 9999px;
   border: 1px solid var(--clr-border);
   cursor: pointer;
   transition: all 0.3s ease;
@@ -246,7 +244,7 @@
   border-color: rgb(var(--academy-primary) / 0.4);
 }
 .btn-secondary:active {
-  transform: translateY(1px);
+  transform: scale(0.95);
 }
 
 .btn-ghost {
@@ -255,7 +253,7 @@
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   color: rgb(var(--academy-text) / 0.7);
-  border-radius: 8px;
+  border-radius: 9999px;
   transition: all 0.3s ease;
   cursor: pointer;
   border: none;
@@ -270,43 +268,33 @@
 
 /* ── Cards ── */
 .card-academy {
-  background-color: rgb(var(--academy-card));
-  border: 1px solid var(--clr-border);
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  background-color: rgb(var(--academy-card) / 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(var(--academy-primary) / 0.15);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: all 0.5s ease;
+}
+@media (min-width: 1024px) {
+  .card-academy {
+    border-radius: 30px;
+  }
 }
 .card-academy:hover {
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.14);
-}
-
-/* ── Tête de section : titre centré gras + sous-titre gris ── */
-.section-head {
-  max-width: 46rem;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
-.section-head h2 {
-  font-weight: 700;
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--clr-text);
-}
-.section-head p {
-  margin-top: 0.75rem;
-  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
-  line-height: 1.6;
-  color: rgb(var(--academy-text) / 0.75);
+  background-color: rgb(var(--academy-card) / 0.8);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border-color: rgb(var(--academy-primary) / 0.3);
 }
 
 /* ── Inputs ── */
 .input-academy {
   width: 100%;
-  background-color: rgb(var(--academy-card));
-  border: 1px solid var(--clr-border);
-  border-radius: 8px;
+  background-color: rgb(var(--academy-card) / 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgb(var(--academy-primary) / 0.15);
+  border-radius: 0.75rem;
   padding: 0.75rem 1rem;
   color: var(--clr-text);
   transition: all 0.3s ease;

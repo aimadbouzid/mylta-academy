@@ -47,11 +47,12 @@ export default function WhatsAppButton({ raised = false }) {
     <>
       <button 
         onClick={() => { trackEvent('Contact', { content_name: 'WhatsApp' }); setIsOpen(true) }}
-        className={`fixed ${raised ? 'bottom-[5.5rem] sm:bottom-6' : 'bottom-6'} right-6 z-50 flex items-center justify-center w-14 h-14 bg-academy-primary text-white rounded-full shadow-xl shadow-black/20 hover:bg-academy-lighn-600 transition-all hover:-translate-y-1 group`}
+        className={`fixed ${raised ? 'bottom-[5.5rem] sm:bottom-6' : 'bottom-6'} right-6 z-50 flex items-center justify-center w-14 h-14 bg-green-500 text-white rounded-full shadow-xl shadow-green-500/30 hover:bg-green-600 transition-all hover:-translate-y-1 group`}
         aria-label="Contactez-nous sur WhatsApp"
       >
         {/* Animation de pulse */}
-                
+        <div className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-20 group-hover:opacity-0" />
+        
         <div className="relative z-10 flex items-center justify-center">
           <MessageCircle size={28} />
         </div>

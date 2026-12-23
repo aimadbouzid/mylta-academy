@@ -102,7 +102,7 @@ function Row({ items }) {
         <div className={`flex gap-3 ${montrerGeste ? 'geste-glisser' : ''}`}>
         {visibles.map(item => (
           <article key={item.src} className="shrink-0 w-[118px] sm:w-[150px] snap-start">
-            <div className="rounded-lg overflow-hidden bg-black aspect-[9/16]">
+            <div className="rounded-xl overflow-hidden border border-academy-border bg-black aspect-[9/16]">
               {item.type === 'video' ? (
                 <ReelPlayer src={item.src} poster={item.poster} className="w-full h-full" />
               ) : (
@@ -128,7 +128,7 @@ function Row({ items }) {
           au-delà de l'écran, au lieu de s'arrêter net sur une vignette coupée. */}
       <span aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 right-0 w-10 transition-opacity duration-300
-                        bg-gradient-to-l from-academy-surfaceDark to-transparent
+                        bg-gradient-to-l from-academy-surface to-transparent
                         ${ends.end ? 'opacity-0' : 'opacity-100'}`} />
 
       {/* Flèches à la souris : au doigt, on fait simplement glisser. */}
@@ -156,22 +156,24 @@ export default function Galerie() {
   if (!GALERIE.length) return null
 
   return (
-    <section className="py-16 lg:py-24">
-      <div className="section-container section-head">
-        <h2>Ce que font nos étudiants</h2>
-        <p>Filmé et monté au téléphone, pendant les trois jours.</p>
+    <section className="py-8 lg:py-12 border-t border-academy-border">
+      <div className="section-container">
+        <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight text-academy-textMain">
+          Ce que font nos étudiants
+        </h2>
+        <p className="mt-1 text-[14px] text-academy-textMain/60">
+          Filmé et monté au téléphone, pendant les trois jours.
+        </p>
       </div>
 
       {/* Les barres débordent volontairement de la colonne : on sent qu'il y en a plus. */}
-      <div className="section-container mt-10">
-        <div className="rounded-3xl bg-academy-surfaceDark py-6 sm:py-8 ps-4 sm:ps-8 space-y-3 overflow-hidden">
-          {rows.map((items, i) => <Row key={i} items={items} />)}
-        </div>
+      <div className="mt-5 space-y-3 ps-4 sm:ps-6 lg:ps-[max(2rem,calc((100%_-_80rem)/2_+_2rem))]">
+        {rows.map((items, i) => <Row key={i} items={items} />)}
       </div>
 
-      <div className="section-container text-center">
+      <div className="section-container">
         <Link to="/coaching-presentiel"
-              className="group mt-8 btn-outline">
+              className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-academy-textMain border-b-2 border-academy-textMain hover:text-academy-primary hover:border-academy-primary transition-colors">
           Je veux savoir filmer comme ça <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>

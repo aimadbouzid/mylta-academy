@@ -275,7 +275,7 @@ export default function ParcoursAnime() {
         .bd-entete { text-align: center; margin-bottom: 14px }
         .bd-etiquette {
           display: inline-block;
-          font-family: Bangers, Figtree, system-ui, sans-serif;
+          font-family: Bangers, Archivo, system-ui, sans-serif;
           letter-spacing: .12em;
           font-size: 12px; line-height: 1;
           color: #fff; background: var(--rouge);
@@ -286,7 +286,7 @@ export default function ParcoursAnime() {
         }
         .bd-titre {
           margin-top: 9px;
-          font-family: Bangers, Figtree, system-ui, sans-serif;
+          font-family: Bangers, Archivo, system-ui, sans-serif;
           font-size: clamp(21px, 5vw, 32px);
           line-height: .98;
           letter-spacing: .015em;
@@ -316,7 +316,7 @@ export default function ParcoursAnime() {
           width: 48px; height: 48px;
           background: var(--jaune);
           color: var(--ink);
-          font-family: Bangers, Figtree, system-ui, sans-serif;
+          font-family: Bangers, Archivo, system-ui, sans-serif;
           font-size: 11px; line-height: 1; text-align: center;
           letter-spacing: .03em;
           rotate: -10deg;
@@ -351,7 +351,7 @@ export default function ParcoursAnime() {
 
         .bd-case-titre {
           margin-top: 8px;
-          font-family: Bangers, Figtree, system-ui, sans-serif;
+          font-family: Bangers, Archivo, system-ui, sans-serif;
           font-size: 16px; line-height: 1.05; letter-spacing: .02em;
         }
         .bd-case-texte { margin-top: 5px; font-size: 12px; line-height: 1.32; opacity: .78 }
@@ -378,7 +378,7 @@ export default function ParcoursAnime() {
         }
         .bd-boum {
           display: inline-block;
-          font-family: Bangers, Figtree, system-ui, sans-serif;
+          font-family: Bangers, Archivo, system-ui, sans-serif;
           font-size: clamp(21px, 4.6vw, 28px); line-height: 1;
           color: var(--rouge);
           text-shadow: 1.5px 1.5px 0 #fff, 3px 3px 0 var(--ink);
@@ -392,7 +392,7 @@ export default function ParcoursAnime() {
         .bd-listes { display: grid; gap: 10px; margin-top: 8px }
         @media (min-width: 640px) { .bd-listes { grid-template-columns: 1fr 1fr; gap: 14px } }
         .bd-liste-titre {
-          font-family: Bangers, Figtree, system-ui, sans-serif;
+          font-family: Bangers, Archivo, system-ui, sans-serif;
           font-size: 14.5px; letter-spacing: .03em; color: var(--rouge);
           -webkit-text-stroke: .4px var(--ink);
         }

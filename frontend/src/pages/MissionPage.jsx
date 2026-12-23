@@ -85,6 +85,8 @@ export default function MissionPage() {
 
         {/* HERO SECTION DE LA MISSION - OPTIMISÉ MOBILE */}
         <section className="relative pt-32 sm:pt-40 pb-12 overflow-hidden text-center px-4">
+          <div className="absolute inset-0 grid-pattern opacity-30 pointer-events-none" />
+          <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(circle at 50% 30%, rgba(0, 180, 162, 0.15) 0%, transparent 75%)' }} />
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-6">
             <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-academy-textMain leading-[1.1]">

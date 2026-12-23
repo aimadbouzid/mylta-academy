@@ -29,15 +29,15 @@ export default function ReserveCTA() {
       <Link
         to="/coaching-presentiel"
         className="group pointer-events-auto flex items-center justify-center gap-2.5 w-full sm:w-auto
-                   rounded-lg bg-academy-primary text-academy-onPrimary
-                   px-4 sm:px-5 py-3.5 sm:py-3 text-[15px] font-bold whitespace-nowrap
-                   shadow-[0_10px_30px_-10px_rgba(0,0,0,0.45)]
-                   hover:bg-academy-light active:translate-y-px transition-colors"
+                   rounded-full bg-academy-primary text-academy-onPrimary
+                   px-4 sm:px-5 py-3.5 sm:py-3 text-[14.5px] font-bold whitespace-nowrap
+                   shadow-[0_10px_30px_-8px_rgba(0,0,0,0.5)] cta-pulse
+                   hover:brightness-110 active:scale-[0.98] transition-all"
       >
         <CalendarDays size={17} className="shrink-0" />
         <span>Réserver ma place</span>
         {price > 0 && (
-          <span className="flex items-center gap-1.5 rounded-md bg-white/15 px-2 py-0.5 whitespace-nowrap">
+          <span className="flex items-center gap-1.5 rounded-full bg-black/15 px-2 py-0.5 whitespace-nowrap">
             {oldPrice > 0 && (
               <s className="text-[10.5px] font-bold opacity-60 tabular-nums">
                 {oldPrice.toLocaleString('fr-FR')} DA
