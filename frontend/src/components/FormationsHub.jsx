@@ -133,9 +133,9 @@ export default function FormationsHub({ coaching, inPerson, express }) {
   if (!cards.length) return null
 
   return (
-    <section className="section-container py-8 lg:py-12">
-      <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight text-academy-textMain">Choisissez votre façon d'apprendre</h2>
-      <div className="mt-4 space-y-2.5 sm:space-y-3">{cards}</div>
+    <section className="section-container sec">
+      <h2 className="sec-title font-display font-black !mt-0">Choisissez votre façon d'apprendre</h2>
+      <div className="mt-8 lg:mt-10 space-y-3 sm:space-y-4">{cards}</div>
     </section>
   )
 }

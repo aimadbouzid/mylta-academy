@@ -97,12 +97,12 @@ function Row({ items }) {
   return (
     <div className="relative group/row">
       <div ref={ref}
-           className="flex gap-3 overflow-x-auto hide-scrollbar pb-1 snap-x snap-mandatory
+           className="flex gap-3 sm:gap-4 overflow-x-auto hide-scrollbar pt-1 pb-3 snap-x snap-mandatory
                       overscroll-x-contain [-webkit-overflow-scrolling:touch]">
-        <div className={`flex gap-3 ${montrerGeste ? 'geste-glisser' : ''}`}>
+        <div className={`flex gap-3 sm:gap-4 ${montrerGeste ? 'geste-glisser' : ''}`}>
         {visibles.map(item => (
-          <article key={item.src} className="shrink-0 w-[118px] sm:w-[150px] snap-start">
-            <div className="rounded-xl overflow-hidden border border-academy-border bg-black aspect-[9/16]">
+          <article key={item.src} className="shrink-0 w-[128px] sm:w-[172px] snap-start">
+            <div className="media-card aspect-[9/16]">
               {item.type === 'video' ? (
                 <ReelPlayer src={item.src} poster={item.poster} className="w-full h-full" />
               ) : (
@@ -111,7 +111,7 @@ function Row({ items }) {
               )}
             </div>
             {item.label && (
-              <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-academy-textMain/50">{item.label}</p>
+              <p className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-academy-textMain/50">{item.label}</p>
             )}
           </article>
         ))}
@@ -156,24 +156,24 @@ export default function Galerie() {
   if (!GALERIE.length) return null
 
   return (
-    <section className="py-8 lg:py-12 border-t border-academy-border">
+    <section className="sec border-t border-academy-border">
       <div className="section-container">
-        <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight text-academy-textMain">
+        <h2 className="sec-title font-display font-black !mt-0">
           Ce que font nos étudiants
         </h2>
-        <p className="mt-1 text-[14px] text-academy-textMain/60">
+        <p className="sec-sub">
           Filmé et monté au téléphone, pendant les trois jours.
         </p>
       </div>
 
       {/* Les barres débordent volontairement de la colonne : on sent qu'il y en a plus. */}
-      <div className="mt-5 space-y-3 ps-4 sm:ps-6 lg:ps-[max(2rem,calc((100%_-_80rem)/2_+_2rem))]">
+      <div className="mt-9 lg:mt-12 space-y-4 ps-4 sm:ps-6 lg:ps-[max(2rem,calc((100%_-_80rem)/2_+_2rem))]">
         {rows.map((items, i) => <Row key={i} items={items} />)}
       </div>
 
       <div className="section-container">
         <Link to="/coaching-presentiel"
-              className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-academy-textMain border-b-2 border-academy-textMain hover:text-academy-primary hover:border-academy-primary transition-colors">
+              className="group mt-8 inline-flex items-center gap-2 text-[15px] font-bold text-academy-textMain border-b-2 border-academy-textMain hover:text-academy-primary hover:border-academy-primary transition-colors">
           Je veux savoir filmer comme ça <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>

@@ -35,15 +35,15 @@ export default function InstagramFeed({ instagram }) {
   const shown = TAGS.filter(t => t.id === 'all' || tous.some(p => p.tag === t.id))
 
   return (
-    <section className="py-8 lg:py-12 border-t border-academy-border">
+    <section className="dark sec sec-ink">
       <div className="section-container">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-academy-primary">En vrai, pas en promesse</p>
-            <h2 className="mt-1 font-display font-black text-2xl sm:text-3xl tracking-tight text-academy-textMain">
+            <p className="sec-eyebrow">En vrai, pas en promesse</p>
+            <h2 className="sec-title font-display font-black">
               Nos formations et nos étudiants
             </h2>
-            <p className="mt-1.5 text-[15px] text-academy-textMain/60 max-w-xl">
+            <p className="sec-sub">
               Chaque vidéo a été tournée et montée avec un téléphone. Appuyez pour la voir sur Instagram.
             </p>
           </div>
@@ -54,10 +54,10 @@ export default function InstagramFeed({ instagram }) {
         </div>
 
         {shown.length > 2 && (
-          <div className="mt-4 flex gap-1.5 overflow-x-auto hide-scrollbar">
+          <div className="mt-8 flex gap-2 overflow-x-auto hide-scrollbar">
             {shown.map(t => (
               <button key={t.id} type="button" onClick={() => setTag(t.id)}
-                      className={`shrink-0 px-3 py-1.5 rounded-full text-[13px] font-bold border transition-colors ${
+                      className={`shrink-0 px-4 py-2 rounded-full text-[14px] font-bold border transition-colors ${
                         tag === t.id ? 'bg-academy-textMain text-academy-surface border-academy-textMain'
                                      : 'border-academy-border text-academy-textMain/65 hover:border-academy-textMain/40'}`}>
                 {t.label}
@@ -66,11 +66,11 @@ export default function InstagramFeed({ instagram }) {
           </div>
         )}
 
-        <div ref={rangee} className="mt-4 flex gap-3 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1">
+        <div ref={rangee} className="mt-6 flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar pt-1 pb-3">
           {posts.slice(0, limite).map(p => (
             <a key={p.code} href={`https://www.instagram.com/p/${p.code}/`} target="_blank" rel="noopener noreferrer"
-               className="group snap-start shrink-0 w-[150px] sm:w-[185px]">
-              <div className="relative rounded-xl overflow-hidden border border-academy-border bg-black aspect-[9/16]">
+               className="group snap-start shrink-0 w-[160px] sm:w-[212px]">
+              <div className="media-card aspect-[9/16]">
                 <img src={`/instagram/${p.code}.jpg`} alt={`Publication de @${p.account || instagram.account}`}
                      loading="lazy" decoding="async"
                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
@@ -82,7 +82,7 @@ export default function InstagramFeed({ instagram }) {
                 </div>
               </div>
               {p.tag && TAG_LABEL[p.tag] && (
-                <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.12em] text-academy-primary">{TAG_LABEL[p.tag]}</p>
+                <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-academy-primary">{TAG_LABEL[p.tag]}</p>
               )}
             </a>
           ))}

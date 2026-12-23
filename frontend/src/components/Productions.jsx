@@ -12,15 +12,15 @@ export default function Productions({ productions }) {
   if (!productions?.enabled || !posts.length) return null
 
   return (
-    <section className="py-8 lg:py-12 border-t border-academy-border">
+    <section className="sec border-t border-academy-border">
       <div className="section-container">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-academy-primary">L'agence</p>
-            <h2 className="mt-1 font-display font-black text-2xl sm:text-3xl tracking-tight text-academy-textMain">
+            <p className="sec-eyebrow">L'agence</p>
+            <h2 className="sec-title font-display font-black">
               Nos productions audiovisuelles
             </h2>
-            <p className="mt-1.5 text-[15px] text-academy-textMain/60 max-w-xl">
+            <p className="sec-sub">
               Ce que nous tournons et montons pour nos clients. C'est ce métier que nous enseignons.
             </p>
           </div>
@@ -30,11 +30,11 @@ export default function Productions({ productions }) {
           </a>
         </div>
 
-        <div ref={rangee} className="mt-4 flex gap-3 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1">
+        <div ref={rangee} className="mt-9 lg:mt-12 flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar pt-1 pb-3">
           {posts.slice(0, limite).map(p => (
             <a key={p.code} href={`https://www.instagram.com/reel/${p.code}/`} target="_blank" rel="noopener noreferrer"
-               className="group snap-start shrink-0 w-[150px] sm:w-[185px]">
-              <div className="relative rounded-xl overflow-hidden border border-academy-border bg-black aspect-[9/16]">
+               className="group snap-start shrink-0 w-[160px] sm:w-[212px]">
+              <div className="media-card aspect-[9/16]">
                 <img src={`/productions/${p.code}.jpg`} alt={`Production de @${p.account}`}
                      loading="lazy" decoding="async"
                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
