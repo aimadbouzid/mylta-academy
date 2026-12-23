@@ -305,6 +305,25 @@
 /* Bande d'encre : une section sombre au milieu de la page claire. Elle porte
    aussi la classe `dark`, donc tout son contenu prend le thème sombre. */
 .sec-ink { background: #14120d; color: var(--clr-text); border-top: 0; }
+/* Fond flou : des nappes de couleur pastel très diffuses sur le fond clair,
+   à la place d'un aplat. Dégradés seuls, sans filtre CSS (coûteux). */
+.sec-flou {
+  border-top: 1px solid rgb(var(--academy-border));
+  background-color: rgb(var(--academy-surface));
+  background-image:
+    radial-gradient(760px 460px at 10% 18%, rgba(255, 168, 190, 0.5), transparent 70%),
+    radial-gradient(760px 500px at 92% 62%, rgba(140, 240, 238, 0.5), transparent 70%),
+    radial-gradient(680px 420px at 46% 104%, rgba(196, 181, 253, 0.42), transparent 70%);
+}
+@media (max-width: 640px) {
+  .sec-flou {
+    background-image:
+      radial-gradient(360px 360px at 0% 10%, rgba(255, 168, 190, 0.5), transparent 70%),
+      radial-gradient(380px 420px at 100% 55%, rgba(140, 240, 238, 0.5), transparent 70%),
+      radial-gradient(360px 340px at 30% 100%, rgba(196, 181, 253, 0.42), transparent 70%);
+  }
+}
+.dark .sec-flou { background-image: none; }
 /* Deux bandes sombres qui se suivent : un filet les sépare. */
 .sec-ink + .sec-ink { border-top: 1px solid rgba(255, 255, 255, 0.09); }
 .sec-ink .media-card { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 36px -18px rgba(0, 0, 0, 0.9); }
