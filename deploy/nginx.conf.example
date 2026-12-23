@@ -157,6 +157,15 @@ server {
         return 418;
     }
 
+    # Service worker : laissé à Node, comme avant. Node joint au script sa
+    # politique de sécurité (CSP) ; servi par nginx sans elle, le navigateur
+    # refusait de l'enregistrer. Ces fichiers sont minuscules et rarement
+    # demandés : aucun enjeu de charge.
+    location ~ ^/(sw\.js|registerSW\.js|workbox-[^/]+\.js)$ {
+        error_page 418 = @node;
+        return 418;
+    }
+
     # ─── API : toujours Node, sans passer par le disque ───────────────
     location /api/ {
         proxy_pass http://mylta_node;
