@@ -71,8 +71,7 @@ export default function CoursesPage() {
 
         {/* Header de page */}
         <div className="pt-32 sm:pt-36 lg:pt-44 pb-6 lg:pb-12 border-b border-academy-border relative overflow-hidden">
-          <div className="absolute inset-0"
-               style={{ background: 'radial-gradient(ellipse 60% 100% at 50% 0%, rgba(26,24,18,0.05) 0%, transparent 70%)' }} />
+          <div className="absolute inset-0 aura-pastel" />
           <div className="section-container relative">
             <div className="flex items-center gap-2 text-academy-textMain/50 font-medium text-xs sm:text-sm mb-3 lg:mb-5">
               <Link to="/" className="hover:text-academy-primary transition-colors cursor-pointer">{t('courses_page.home')}</Link>

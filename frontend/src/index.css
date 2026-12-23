@@ -35,10 +35,10 @@
   --academy-primary: 26 24 18;       /* #1a1812 — encre, presque noir */
   --academy-light: 74 69 57;         /* #4a4539 — survol, un cran plus clair */
   --academy-dark: 10 9 6;            /* #0a0906 — appui */
-  --academy-surface: 241 245 247;    /* #f1f5f7 */
-  --academy-surface-dark: 231 238 242; /* #e7eef2 */
+  --academy-surface: 250 250 250;    /* #fafafa — blanc cassé neutre */
+  --academy-surface-dark: 242 242 243; /* #f2f2f3 */
   --academy-text: 23 23 23;          /* #171717 */
-  --academy-border: 225 225 225;     /* #e1e1e1 */
+  --academy-border: 229 229 232;     /* #e5e5e8 */
   --academy-card: 255 255 255;       /* #ffffff */
   --academy-on-primary: 255 255 255; /* texte posé SUR la couleur de marque */
 
@@ -306,6 +306,21 @@
    aussi la classe `dark`, donc tout son contenu prend le thème sombre. */
 .sec-ink { background: #14120d; color: var(--clr-text); border-top: 0; }
 .sec-ink .media-card { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 36px -18px rgba(0, 0, 0, 0.9); }
+/* Halo pastel en haut de page : rose à gauche, turquoise à droite, sur le
+   fond blanc cassé. Sans flou CSS (coûteux) : le dégradé est déjà doux. */
+.aura-pastel {
+  background-image:
+    radial-gradient(620px 480px at 8% 28%, rgba(255, 168, 190, 0.55), transparent 70%),
+    radial-gradient(620px 480px at 94% 22%, rgba(140, 240, 238, 0.55), transparent 70%);
+}
+@media (max-width: 640px) {
+  .aura-pastel {
+    background-image:
+      radial-gradient(300px 300px at 0% 18%, rgba(255, 168, 190, 0.55), transparent 70%),
+      radial-gradient(300px 300px at 100% 12%, rgba(140, 240, 238, 0.55), transparent 70%);
+  }
+}
+.dark .aura-pastel { opacity: 0.1; }
 /* Mot mis en avant dans le grand titre */
 .hero-mark {
   display: inline-block; padding: 0 0.18em 0.04em; border-radius: 0.2em;

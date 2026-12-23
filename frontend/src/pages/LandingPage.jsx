@@ -106,7 +106,7 @@ export default function LandingPage() {
           {/* Blobs de flou localisés pour l'accueil (Neutral/Blueish tones).
               En thème sombre leur opacité est fortement réduite : ces teintes
               pastel, pensées pour un fond clair, voilaient le noir de gris. */}
-          <div className="absolute top-[5%] left-[-15%] w-[60vw] h-[60vw] rounded-full text-blue-400/10 dark:text-blue-400/[0.04] pointer-events-none select-none z-0 glow-blob" />
+          <div className="absolute inset-0 aura-pastel pointer-events-none select-none z-0" />
           <div className="absolute bottom-[0%] right-[-15%] w-[55vw] h-[55vw] rounded-full text-indigo-400/10 dark:text-indigo-400/[0.04] pointer-events-none select-none z-0 glow-blob" />
           <div className="absolute top-[40%] right-[10%] w-[40vw] h-[40vw] rounded-full text-gray-300/20 dark:text-gray-300/[0.03] pointer-events-none select-none z-0 glow-blob" />
           
