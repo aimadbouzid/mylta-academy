@@ -159,7 +159,7 @@ export default function Galerie() {
   if (!GALERIE.length) return null
 
   return (
-    <section className="sec border-t border-academy-border">
+    <section className="dark sec sec-ink">
       <div className="section-container">
         <h2 className="sec-title font-display font-black !mt-0">
           Ce que font nos étudiants

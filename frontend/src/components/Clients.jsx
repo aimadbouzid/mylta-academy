@@ -36,7 +36,7 @@ export default function Clients() {
                        width="300" height="300"
                        className="w-16 h-16 sm:w-24 sm:h-24 rounded-full object-cover bg-white ring-1 ring-black/5
                                   shadow-[0_8px_20px_-12px_rgba(0,0,0,0.35)]
-                                  grayscale opacity-85 transition duration-300 hover:grayscale-0 hover:opacity-100 hover:scale-105" />
+                                  transition duration-300 hover:scale-105" />
                 </li>
               ))}
             </ul>

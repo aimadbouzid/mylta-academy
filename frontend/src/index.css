@@ -305,6 +305,8 @@
 /* Bande d'encre : une section sombre au milieu de la page claire. Elle porte
    aussi la classe `dark`, donc tout son contenu prend le thème sombre. */
 .sec-ink { background: #14120d; color: var(--clr-text); border-top: 0; }
+/* Deux bandes sombres qui se suivent : un filet les sépare. */
+.sec-ink + .sec-ink { border-top: 1px solid rgba(255, 255, 255, 0.09); }
 .sec-ink .media-card { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 36px -18px rgba(0, 0, 0, 0.9); }
 /* Halo pastel en haut de page : rose à gauche, turquoise à droite, sur le
    fond blanc cassé. Sans flou CSS (coûteux) : le dégradé est déjà doux. */
