@@ -19,57 +19,41 @@ const range3 = (iso) => {
 }
 const hourShort = (t) => (t || '').replace(/^0/, '').replace(':00', 'h').replace(':', 'h')
 
-function Card({ ModeIcon, mode, aside, title, text, facts, next, nextLabel = 'Prochaine', to, cta,
-                surface, ink, soft, chip, button, divider, image, badge, overlay, spine, tray }) {
+// Carte verticale : photo en haut, puis le mode, le titre, les repères et
+// un lien d'action. Les props de couleur des appels sont ignorées : toutes les
+// cartes partagent désormais le même habillage neutre.
+function Card({ ModeIcon, mode, aside, title, text, facts, next, nextLabel = 'Prochaine', to, cta, image, fallback, badge }) {
   return (
-    <Link to={to} className={`group relative block overflow-hidden rounded-2xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.10)] hover:-translate-y-0.5 transition-all duration-300 ${surface}`}>
-      {/* La photo tient la moitié droite du bandeau ; le dégradé la recouvre
-          côté texte pour garder le titre lisible. */}
-      {image && (
-        <span aria-hidden="true" className="absolute inset-y-0 right-0 w-full sm:w-3/5 bg-cover bg-center"
-              style={{ backgroundImage: `url(${image})` }} />
-      )}
-      <span aria-hidden="true" className={`absolute inset-0 ${overlay}`} />
-      <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1.5 ${spine}`} />
+    <Link to={to} className="group card-academy flex flex-col overflow-hidden hover:-translate-y-0.5">
+      <span className="relative block aspect-[16/10] overflow-hidden bg-academy-surfaceDark">
+        <img src={image} alt="" loading="lazy" decoding="async"
+             onError={(e) => { if (fallback && !e.currentTarget.dataset.repli) { e.currentTarget.dataset.repli = '1'; e.currentTarget.src = fallback } }}
+             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        {badge && <span className="absolute top-3 left-3 rounded-md bg-white px-2 py-0.5 text-[12px] font-bold text-academy-textMain shadow-sm">{badge}</span>}
+      </span>
 
-      {/* Sur grand écran le bandeau se lit en deux temps : qui et quoi à
-          gauche, les chiffres et l'action à droite. Tout tassé à gauche, la
-          moitié droite restait vide. */}
-      <div className="relative pl-5 pr-4 py-4 sm:pl-6 sm:pr-5 sm:py-5 sm:max-w-[60%] lg:max-w-none lg:flex lg:items-center lg:justify-between lg:gap-10 lg:pl-8 lg:pr-7 lg:py-7">
-        <div className="lg:min-w-0">
-          <p className="flex flex-wrap items-center gap-2">
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.12em] ${chip}`}>
-              <ModeIcon size={13} /> {mode}
+      <span className="flex-1 flex flex-col p-5 sm:p-6">
+        <span className="flex items-center gap-1.5 text-[13px] font-semibold text-academy-textMain/60">
+          <ModeIcon size={15} /> {mode}{aside ? ` · ${aside}` : ''}
+        </span>
+        <span className="mt-2 block text-[20px] sm:text-[22px] font-bold leading-snug text-academy-textMain">{title}</span>
+        {text && <span className="mt-1.5 block text-[15px] leading-relaxed text-academy-textMain/70">{text}</span>}
+
+        <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[15px] text-academy-textMain/75">
+          {facts.map(([label, value, Icon]) => (
+            <span key={label} className="inline-flex items-center gap-1.5">
+              <Icon size={15} className="text-academy-textMain/50" aria-hidden="true" />
+              <span className="sr-only">{label} :</span>
+              <span className="font-semibold text-academy-textMain">{value}</span>
             </span>
-            {aside && <span className={`text-[11px] font-black uppercase tracking-[0.14em] ${soft}`}>{aside}</span>}
-            {/* Sur téléphone, ce badge passait à la ligne et rallongeait la carte. */}
-            {badge && <span className={`hidden sm:inline-block rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.1em] ${chip}`}>{badge}</span>}
-          </p>
+          ))}
+        </span>
+        {next && <span className="mt-2 block text-[14px] text-academy-textMain/60">{nextLabel} : <span className="font-semibold text-academy-textMain">{next}</span></span>}
 
-          <h3 className={`mt-2 font-display font-black text-xl sm:text-2xl lg:text-[28px] leading-[1.08] tracking-tight ${ink}`}>{title}</h3>
-          {text && <p className={`mt-1 text-[13px] leading-snug ${soft}`}>{text}</p>}
-          {next && <p className={`mt-1.5 text-[13px] ${soft}`}>{nextLabel} : <span className={`font-semibold ${ink}`}>{next}</span></p>}
-        </div>
-
-        <div className="lg:flex lg:shrink-0 lg:items-center lg:gap-6">
-          <dl className={`mt-3 lg:mt-0 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl px-3.5 py-2.5 ${tray}`}>
-            {facts.map(([label, value, Icon], i) => (
-              <span key={label} className="inline-flex items-center gap-3">
-                {i > 0 && <span aria-hidden="true" className={`h-4 w-px ${divider}`} />}
-                <span className="inline-flex items-center gap-1.5">
-                  <Icon size={15} className={soft} aria-hidden="true" />
-                  <dt className="sr-only">{label}</dt>
-                  <dd className={`font-bold text-sm lg:text-[15px] ${ink}`}>{value}</dd>
-                </span>
-              </span>
-            ))}
-          </dl>
-
-          <span className={`mt-3 lg:mt-0 inline-flex shrink-0 items-center justify-center gap-2 btn-glow rounded-xl px-5 py-3 text-sm font-bold shadow-sm transition-opacity group-hover:opacity-90 ${button}`}>
-            {cta} <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </span>
-        </div>
-      </div>
+        <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-[15px] font-bold text-academy-primary underline-offset-4 group-hover:underline">
+          {cta} <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+        </span>
+      </span>
     </Link>
   )
 }
@@ -98,7 +82,7 @@ export default function FormationsHub({ coaching, inPerson, express }) {
           ink="text-academy-textMain" soft="text-academy-textMain/60" divider="bg-academy-textMain/15"
           chip="bg-academy-textMain text-academy-surface" button="bg-academy-textMain text-academy-surface"
           spine="bg-academy-textMain" tray="bg-academy-textMain/[0.04]"
-          image="/cards/coaching.jpg"
+          image="/cards/coaching.jpg" fallback="/galerie/photo-14.jpg"
           overlay="bg-gradient-to-r from-white via-white/85 to-transparent dark:from-academy-surfaceDark dark:via-academy-surfaceDark/85"
           title={coaching.title || 'Coaching en ligne'}
           facts={[['Durée', coaching.formats?.[0]?.duration || '2h30', Clock], ['Quand', '7 j / 7', CalendarDays]]}
@@ -110,7 +94,7 @@ export default function FormationsHub({ coaching, inPerson, express }) {
           ink="text-academy-textMain" soft="text-academy-textMain/60" divider="bg-academy-textMain/15"
           chip="bg-academy-primary text-white" button="bg-academy-primary text-white"
           spine="bg-academy-primary" tray="bg-academy-primary/[0.06]"
-          image="/cards/presentiel.jpg"
+          image="/cards/presentiel.jpg" fallback="/galerie/photo-11.jpg"
           overlay="bg-gradient-to-r from-white via-white/85 to-transparent dark:from-academy-surfaceDark dark:via-academy-surfaceDark/85"
           title={inPerson.title || 'Formation en présentiel'}
           facts={[['Lieu', 'Béjaïa', MapPin], ['Prix', inPerson.price ? money(inPerson.price) : '—', Coins]]}
@@ -123,7 +107,7 @@ export default function FormationsHub({ coaching, inPerson, express }) {
           ink="text-academy-textMain" soft="text-academy-textMain/60" divider="bg-academy-textMain/15"
           chip="bg-[#2f6fe4] text-white" button="bg-[#2f6fe4] text-white"
           spine="bg-[#2f6fe4]" tray="bg-[#2f6fe4]/[0.07]"
-          image="/cards/express.jpg"
+          image="/cards/express.jpg" fallback="/galerie/photo-15.jpg"
           overlay="bg-gradient-to-r from-white via-white/85 to-transparent dark:from-academy-surfaceDark dark:via-academy-surfaceDark/85"
           title="Montage vidéo en 1 jour"
           facts={[['Horaires', `${hourShort(express.startTime)}–${hourShort(express.endTime)}`, Clock], ['Lieu', 'Viga Center', MapPin], ['Prix', money(express.price), Coins]]}
@@ -133,9 +117,14 @@ export default function FormationsHub({ coaching, inPerson, express }) {
   if (!cards.length) return null
 
   return (
-    <section className="section-container py-8 lg:py-12">
-      <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight text-academy-textMain">Choisissez votre façon d'apprendre</h2>
-      <div className="mt-4 space-y-2.5 sm:space-y-3">{cards}</div>
+    <section className="py-16 lg:py-24 bg-academy-surfaceDark">
+      <div className="section-container">
+        <div className="section-head mb-10 lg:mb-14">
+          <h2>Choisissez votre façon d'apprendre</h2>
+          <p>En ligne avec un coach, ou en présentiel à Béjaïa.</p>
+        </div>
+        <div className={`grid gap-6 mx-auto ${cards.length === 1 ? 'max-w-md' : cards.length === 2 ? 'sm:grid-cols-2 max-w-4xl' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>{cards}</div>
+      </div>
     </section>
   )
 }

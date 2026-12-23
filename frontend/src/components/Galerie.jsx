@@ -156,24 +156,20 @@ export default function Galerie() {
   if (!GALERIE.length) return null
 
   return (
-    <section className="py-8 lg:py-12 border-t border-academy-border">
-      <div className="section-container">
-        <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight text-academy-textMain">
-          Ce que font nos étudiants
-        </h2>
-        <p className="mt-1 text-[14px] text-academy-textMain/60">
-          Filmé et monté au téléphone, pendant les trois jours.
-        </p>
+    <section className="py-16 lg:py-24">
+      <div className="section-container section-head">
+        <h2>Ce que font nos étudiants</h2>
+        <p>Filmé et monté au téléphone, pendant les trois jours.</p>
       </div>
 
       {/* Les barres débordent volontairement de la colonne : on sent qu'il y en a plus. */}
-      <div className="mt-5 space-y-3 ps-4 sm:ps-6 lg:ps-[max(2rem,calc((100%_-_80rem)/2_+_2rem))]">
+      <div className="mt-10 space-y-3 ps-4 sm:ps-6 lg:ps-[max(2rem,calc((100%_-_80rem)/2_+_2rem))]">
         {rows.map((items, i) => <Row key={i} items={items} />)}
       </div>
 
-      <div className="section-container">
+      <div className="section-container text-center">
         <Link to="/coaching-presentiel"
-              className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-academy-textMain border-b-2 border-academy-textMain hover:text-academy-primary hover:border-academy-primary transition-colors">
+              className="group mt-8 btn-outline">
           Je veux savoir filmer comme ça <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>

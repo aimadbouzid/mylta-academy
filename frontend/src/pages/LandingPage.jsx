@@ -98,22 +98,11 @@ export default function LandingPage() {
         <Navbar onLoginClick={() => setLoginOpen(true)} />
 
         {/* HERO SECTION */}
-        <section className="relative flex items-center pt-32 sm:pt-36 lg:pt-40 pb-4 lg:pb-8 overflow-hidden">
-          {/* Background grid pattern */}
-          <div className="absolute inset-0 grid-pattern pointer-events-none opacity-40 z-0" />
-          
-          {/* Blobs de flou localisés pour l'accueil (Neutral/Blueish tones).
-              En thème sombre leur opacité est fortement réduite : ces teintes
-              pastel, pensées pour un fond clair, voilaient le noir de gris. */}
-          <div className="absolute top-[5%] left-[-15%] w-[60vw] h-[60vw] rounded-full text-blue-400/10 dark:text-blue-400/[0.04] pointer-events-none select-none z-0 glow-blob" />
-          <div className="absolute bottom-[0%] right-[-15%] w-[55vw] h-[55vw] rounded-full text-indigo-400/10 dark:text-indigo-400/[0.04] pointer-events-none select-none z-0 glow-blob" />
-          <div className="absolute top-[40%] right-[10%] w-[40vw] h-[40vw] rounded-full text-gray-300/20 dark:text-gray-300/[0.03] pointer-events-none select-none z-0 glow-blob" />
-          
-          <div className="section-container relative z-10 flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+        <section className="relative pt-32 sm:pt-40 lg:pt-44 pb-12 lg:pb-20">
+          <div className="section-container relative flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
             <div className="flex-1 text-center lg:text-left">
 
-              {/* Titre Principal Pro */}
-              <h1 className="font-display text-[26px] sm:text-5xl lg:text-6xl font-black leading-[1.15] mb-3 lg:mb-6 text-academy-textMain tracking-tight">
+              <h1 className="text-[32px] sm:text-[44px] lg:text-[52px] font-bold leading-[1.15] mb-5 text-academy-textMain tracking-[-0.01em]">
                 {landingData.hero_title ? (
                   <>
                     {landingData.hero_title.split(' ').slice(0, -1).join(' ')}{' '}
@@ -125,26 +114,26 @@ export default function LandingPage() {
               </h1>
 
               {/* Sous-titre */}
-              <p className="text-sm sm:text-base lg:text-lg text-academy-textMain/70 font-medium leading-snug sm:leading-relaxed mb-4 lg:mb-8 max-w-xl mx-auto lg:mx-0">
+              <p className="text-[17px] sm:text-[19px] lg:text-xl text-academy-textMain/75 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
                 {landingData.hero_subtitle || siteSettings.hero?.subtitle || "L'IA, la vidéo et le web, en pratique. En ligne ou à Béjaïa."}
               </p>
 
               {/* Boutons d'action — volontairement sobres : pas de dégradé,
                   de halo ni de reflet animé, qui donnaient un rendu générique. */}
-              <div className="flex flex-row gap-3 justify-center lg:justify-start mb-4 lg:mb-8">
+              <div className="flex flex-col xs:flex-row gap-3 justify-center lg:justify-start mb-8">
                 <Link
                   to="/courses"
-                  className="group inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-md bg-academy-textMain text-academy-surface text-[13px] font-semibold hover:opacity-90 transition-opacity"
+                  className="group btn-primary text-[16px] sm:text-[17px] px-6 py-3.5"
                 >
                   {t('landing.discover_courses')}
-                  <ArrowRight size={14} className="opacity-60 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform rtl:rotate-180" />
                 </Link>
                 <a
                   href="/guide-aimad-bouzidi.pdf"
                   download
-                  className="inline-flex items-center justify-center gap-1.5 py-2 px-4 rounded-md border border-academy-border text-academy-textMain text-[13px] font-semibold hover:bg-academy-textMain/[0.04] transition-colors"
+                  className="btn-outline text-[16px] sm:text-[17px] px-6 py-[calc(0.875rem-2px)]"
                 >
-                  <Download size={14} className="opacity-60" />
+                  <Download size={18} />
                   {t('landing.download_guide')}
                 </a>
               </div>
@@ -152,8 +141,8 @@ export default function LandingPage() {
               {/* Moyens de paiement : simple mention en ligne.
                   Doit refléter les moyens réellement acceptés (cf. sous-titre
                   et PaymentModal) : Edahabia et CIB passent par Chargily. */}
-              <div className="hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1.5 sm:border-t sm:border-academy-border sm:pt-4 sm:mt-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-academy-textMain/45">
+              <div className="hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1.5">
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-academy-textMain/55">
                   <CreditCard size={14} />
                   {t('landing.local_payment')}
                 </span>
@@ -161,7 +150,7 @@ export default function LandingPage() {
                   {['Edahabia', 'CIB', 'CCP', 'BaridiMob', 'RedotPay'].map(label => (
                     <span
                       key={label}
-                      className="rounded-md border border-academy-border bg-academy-textMain/[0.04] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-[13px] font-semibold text-academy-textMain/85"
+                      className="rounded-md border border-academy-border bg-academy-surfaceDark px-2.5 py-1 text-[13px] font-semibold text-academy-textMain/80"
                     >
                       {label}
                     </span>
@@ -170,23 +159,18 @@ export default function LandingPage() {
               </div>
             </div>
             
-            <div className="flex-1 w-full mt-4 lg:mt-0">
-              {/* Lecteur de présentation intégré au hero : visible et lisible
-                  directement, à côté du texte. Le flou est un halo décoratif
-                  POSÉ DERRIÈRE (même procédé que les blobs du hero), pas un
-                  flou du fond du lecteur lui-même.
-                  Affichage conditionnel : tant que les réglages ne sont pas
-                  chargés on n'affiche rien, plutôt que l'état vide du lecteur
-                  (dont le texte s'adresse à l'admin, pas au visiteur). */}
+            <div className="flex-1 w-full">
+              {/* Vidéo de présentation à côté du texte. Rien tant que les
+                  réglages ne sont pas chargés, plutôt que l'état vide du
+                  lecteur (dont le texte s'adresse à l'admin, pas au visiteur). */}
               <div className="relative max-w-xl mx-auto lg:mr-0">
-                <div className="absolute -inset-8 rounded-full text-academy-primary/20 dark:text-academy-primary/[0.07] pointer-events-none select-none z-0 glow-blob" />
                 {/^\/[^/].*\.(mp4|webm)$/i.test(siteSettings.introVideoUrl || '') ? (
                   <video
                     src={siteSettings.introVideoUrl}
                     poster={siteSettings.introVideoUrl.replace(/\.(mp4|webm)$/i, '-poster.jpg')}
                     autoPlay muted loop playsInline
                     aria-label="Vidéo de présentation Mylta Academy"
-                    className="relative z-10 w-full aspect-video rounded-2xl shadow-soft-lg bg-black object-cover"
+                    className="relative w-full aspect-video rounded-2xl shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] bg-black object-cover"
                   />
                 ) : siteSettings.introVideoUrl && (
                   <div className="relative z-10">
@@ -221,18 +205,13 @@ export default function LandingPage() {
 
         {siteSettings.contest?.enabled && !(siteSettings.contest.endDate && siteSettings.contest.endDate < new Date().toISOString().slice(0, 10)) && (
           <section className="section-container pt-4">
-            <Link to="/concours" className="group relative flex max-w-3xl lg:max-w-none mx-auto bg-white border border-academy-border rounded-xl overflow-hidden hover:border-academy-textMain/30 transition-colors">
-              {/* Talon de ticket */}
-              <span className="shrink-0 flex items-center px-1.5 sm:px-2 bg-academy-primary text-academy-onPrimary">
-                <span className="[writing-mode:vertical-rl] rotate-180 text-[8px] font-bold uppercase tracking-[0.12em]">Concours</span>
-              </span>
-              <span className="border-l-2 border-dashed border-academy-border" />
-              <span className="flex-1 min-w-0 flex items-center justify-between gap-3 px-4 py-3.5">
+            <Link to="/concours" className="group relative flex max-w-3xl lg:max-w-none mx-auto card-academy overflow-hidden">
+              <span className="flex-1 min-w-0 flex items-center justify-between gap-3 px-5 py-4">
                 <span className="min-w-0">
-                  <span className="block font-display font-black text-sm sm:text-base leading-tight text-academy-textMain">{siteSettings.contest.title}</span>
+                  <span className="block font-bold text-base sm:text-lg leading-tight text-academy-textMain">{siteSettings.contest.title}</span>
                   <span className="block text-xs text-academy-textMain/55 mt-0.5">Présentiel ou en ligne · tirage au sort</span>
                 </span>
-                <span className="shrink-0 inline-flex items-center gap-1.5 btn-glow [--glow:rgb(200_40_40_/_0.55)] rounded-lg bg-academy-primary text-academy-onPrimary px-3 py-1.5 text-[13px] font-bold group-hover:opacity-90 transition-opacity">Participer <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /></span>
+                <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-academy-primary text-academy-onPrimary px-4 py-2 text-[14px] font-bold group-hover:bg-academy-light transition-colors">Participer <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /></span>
               </span>
             </Link>
           </section>
@@ -243,16 +222,13 @@ export default function LandingPage() {
             Masqué tant que « Bandeau université » est coupé dans les réglages. */}
         {siteSettings.modules?.clubBannerEnabled === true && (
         <section className="section-container pt-4">
-          <Link to="/club" className="group relative flex max-w-3xl lg:max-w-none mx-auto bg-white border border-academy-border rounded-xl overflow-hidden hover:border-academy-textMain/30 transition-colors">
-            <span className="shrink-0 flex items-center px-1.5 sm:px-2 bg-academy-textMain text-academy-surface">
-              <span className="[writing-mode:vertical-rl] rotate-180 text-[8px] font-bold uppercase tracking-[0.12em]">Gratuit</span>
-            </span>
-            <span className="flex-1 min-w-0 flex items-center justify-between gap-3 px-4 py-3.5">
+          <Link to="/club" className="group relative flex max-w-3xl lg:max-w-none mx-auto card-academy overflow-hidden">
+            <span className="flex-1 min-w-0 flex items-center justify-between gap-3 px-5 py-4">
               <span className="min-w-0">
-                <span className="block font-display font-black text-sm sm:text-base leading-tight text-academy-textMain">Formations gratuites à l'université de Béjaïa</span>
+                <span className="block font-bold text-base sm:text-lg leading-tight text-academy-textMain">Formations gratuites à l'université de Béjaïa</span>
                 <span className="block text-xs text-academy-textMain/55 mt-0.5">Club scientifique · Targa Ouzemmour</span>
               </span>
-              <span className="shrink-0 inline-flex items-center gap-1.5 btn-glow [--glow:rgb(30_64_175_/_0.45)] rounded-lg bg-academy-textMain text-academy-surface px-3 py-1.5 text-[13px] font-bold group-hover:opacity-90 transition-opacity">M'inscrire <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /></span>
+              <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-academy-primary text-academy-onPrimary px-4 py-2 text-[14px] font-bold group-hover:bg-academy-light transition-colors">M'inscrire <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" /></span>
             </span>
           </Link>
         </section>
@@ -268,19 +244,10 @@ export default function LandingPage() {
 
 
         {/* FORMATIONS */}
-        <section className="pt-2 lg:pt-4 pb-8 lg:pb-12 border-t border-academy-border relative overflow-hidden">
-          <div className="absolute top-[10%] left-[-10%] w-[45vw] h-[45vw] rounded-full text-academy-primary/15 dark:text-academy-primary/[0.06] pointer-events-none select-none z-0 glow-blob" />
-          <div className="absolute bottom-[10%] right-[-10%] w-[40vw] h-[40vw] rounded-full text-blue-300/20 dark:text-blue-300/[0.05] pointer-events-none select-none z-0 glow-blob" />
-          <div className="section-container relative z-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <h2 className="font-display font-black text-3xl sm:text-4xl text-academy-textMain tracking-tight">
-                  {t('landing.our_courses')}
-                </h2>
-              </div>
-              <Link to="/courses" className="group flex items-center gap-1.5 text-sm font-bold text-academy-textMain hover:text-academy-primary transition-colors bg-white dark:bg-academy-surfaceDark hover:bg-red-50 px-5 py-2.5 rounded-full border border-academy-border shadow-sm w-fit">
-                {t('landing.view_all')} <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
+        <section className="py-16 lg:py-24">
+          <div className="section-container">
+            <div className="section-head mb-10 lg:mb-14">
+              <h2>{t('landing.our_courses')}</h2>
             </div>
 
             {loading && <LoadingGrid count={3} />}
@@ -294,7 +261,7 @@ export default function LandingPage() {
             )}
             {(siteSettings.upcomingCourses || []).length > 0 && (
               <div className={featuredCourses.length ? 'mt-8' : ''}>
-                <h3 className="font-display font-bold text-lg sm:text-xl text-academy-textMain mb-3">Bientôt disponibles</h3>
+                <h3 className="font-bold text-xl sm:text-2xl text-academy-textMain mb-4">Bientôt disponibles</h3>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   {siteSettings.upcomingCourses.map(c => (
                     <UpcomingCourseCard key={c.id || c.title} course={c} onDetails={setUpcomingOpen} />
@@ -302,19 +269,19 @@ export default function LandingPage() {
                 </div>
               </div>
             )}
+            <div className="mt-10 text-center">
+              <Link to="/courses" className="group btn-outline">
+                {t('landing.view_all')} <ChevronRight size={18} className="group-hover:translate-x-0.5 transition-transform rtl:rotate-180" />
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* TESTIMONIALS */}
-        <section id="testimonials" className="py-8 lg:py-12 bg-academy-surfaceDark/40 border-t border-academy-border overflow-hidden relative">
-          <div className="absolute top-[10%] right-[-10%] w-[50vw] h-[50vw] rounded-full text-indigo-400/20 dark:text-indigo-400/[0.05] pointer-events-none select-none z-0 glow-blob" />
-          <div className="section-container text-center mb-12 relative z-10">
-            <h2 className="font-display font-black text-3xl sm:text-4xl text-academy-textMain mb-3">
-              {t('landing.students_reviews')} <span className="text-academy-primary">{t('landing.students')}</span>
-            </h2>
-            <p className="text-academy-textMain/60 font-medium text-sm max-w-md mx-auto">
-              {t('landing.reviews_desc')}
-            </p>
+        <section id="testimonials" className="py-16 lg:py-24 bg-academy-surfaceDark overflow-hidden relative">
+          <div className="section-container section-head mb-10 lg:mb-12">
+            <h2>{t('landing.students_reviews')} {t('landing.students')}</h2>
+            <p>{t('landing.reviews_desc')}</p>
           </div>
 
           <div className="relative w-full overflow-hidden py-4">
@@ -323,9 +290,9 @@ export default function LandingPage() {
 
             <div ref={pisteAvis} className="animate-marquee-track flex gap-3 px-4">
               {[...allReviews, ...allReviews].map((testimonial, idx) => (
-                <div key={idx} className="card-academy p-3 w-[210px] sm:w-[260px] flex-shrink-0 group">
+                <div key={idx} className="card-academy p-5 w-[260px] sm:w-[320px] flex-shrink-0 group">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[9px] font-bold text-academy-primary tracking-wide uppercase">
+                    <span className="text-[12px] font-semibold text-academy-textMain/55">
                       {t('landing.student_review')}
                     </span>
                     {!testimonial.visitor && (
@@ -335,18 +302,18 @@ export default function LandingPage() {
                     )}
                   </div>
 
-                  <p className="text-academy-textMain/80 text-[11px] font-medium leading-snug mb-3 italic">
+                  <p className="text-academy-textMain/80 text-[14px] leading-relaxed mb-4">
                     &quot;{testimonial.text}&quot;
                   </p>
 
                   <div className="pt-2.5 border-t border-academy-border flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-academy-primary/10 border border-academy-primary/20 flex items-center justify-center text-academy-primary font-bold text-[11px]">
+                      <div className="w-9 h-9 rounded-full bg-academy-surfaceDark border border-academy-border flex items-center justify-center text-academy-textMain font-bold text-[13px]">
                         {testimonial.avatar}
                       </div>
                       <div>
-                        <p className="text-academy-textMain font-bold text-xs">{testimonial.name}</p>
-                        <p className="text-academy-textMain/50 font-medium text-[10px]">{testimonial.role}</p>
+                        <p className="text-academy-textMain font-bold text-sm">{testimonial.name}</p>
+                        <p className="text-academy-textMain/55 text-xs">{testimonial.role}</p>
                       </div>
                     </div>
                   </div>
@@ -354,7 +321,7 @@ export default function LandingPage() {
               ))}
             </div>
           </div>
-          <div className="section-container relative z-10 text-center mt-4">
+          <div className="section-container text-center mt-6">
             {reviewThanks
               ? <p className="text-sm font-bold text-emerald-700">Merci ! Votre avis est publié.</p>
               : <button type="button" onClick={() => isAuthenticated ? setReviewOpen(true) : setLoginOpen(true)}
@@ -372,7 +339,7 @@ export default function LandingPage() {
 
 
         {/* FOOTER */}
-        <footer className="border-t border-academy-border pt-16 pb-8 bg-academy-surfaceDark/50">
+        <footer className="border-t border-academy-border pt-16 pb-24 sm:pb-10 bg-academy-surfaceDark">
           <div className="section-container grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
             <div className="space-y-4">
               <div className="flex items-center gap-2">
@@ -384,7 +351,7 @@ export default function LandingPage() {
             </div>
             
             <div>
-              <h4 className="font-display font-bold text-academy-textMain mb-5 uppercase tracking-wider text-sm">{t('landing.follow_us')}</h4>
+              <h4 className="font-bold text-academy-textMain mb-5 text-base">{t('landing.follow_us')}</h4>
               <ul className="space-y-4">
                 <li>
                   <a href="https://instagram.com/mylta_academy" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-academy-textMain/60 hover:text-pink-500 transition-colors font-medium group">
@@ -416,7 +383,7 @@ export default function LandingPage() {
             </div>
 
             <div>
-              <h4 className="font-display font-bold text-academy-textMain mb-5 uppercase tracking-wider text-sm">{t('landing.info')}</h4>
+              <h4 className="font-bold text-academy-textMain mb-5 text-base">{t('landing.info')}</h4>
               <ul className="space-y-4">
                 <li><Link to="/courses" className="text-sm text-academy-textMain/60 hover:text-academy-primary transition-colors font-medium">{t('landing.catalog')}</Link></li>
                 <li><button onClick={() => setIntroOpen(true)} className="text-sm text-academy-textMain/60 hover:text-academy-primary transition-colors font-medium">{t('landing.intro_video')}</button></li>

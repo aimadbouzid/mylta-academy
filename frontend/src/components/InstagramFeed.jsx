@@ -35,26 +35,21 @@ export default function InstagramFeed({ instagram }) {
   const shown = TAGS.filter(t => t.id === 'all' || tous.some(p => p.tag === t.id))
 
   return (
-    <section className="py-8 lg:py-12 border-t border-academy-border">
+    <section className="py-16 lg:py-24 bg-academy-surfaceDark">
       <div className="section-container">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-academy-primary">En vrai, pas en promesse</p>
-            <h2 className="mt-1 font-display font-black text-2xl sm:text-3xl tracking-tight text-academy-textMain">
-              Nos formations et nos étudiants
-            </h2>
-            <p className="mt-1.5 text-[15px] text-academy-textMain/60 max-w-xl">
-              Chaque vidéo a été tournée et montée avec un téléphone. Appuyez pour la voir sur Instagram.
-            </p>
+        <div className="flex flex-col items-center gap-4">
+          <div className="section-head">
+            <h2>Nos formations et nos étudiants</h2>
+            <p>Chaque vidéo a été tournée et montée avec un téléphone. Appuyez pour la voir sur Instagram.</p>
           </div>
           <a href={`https://www.instagram.com/${instagram.account}/`} target="_blank" rel="noopener noreferrer"
-             className="inline-flex items-center gap-1.5 text-sm font-bold text-academy-textMain border-b-2 border-academy-textMain hover:text-academy-primary hover:border-academy-primary transition-colors">
+             className="inline-flex items-center gap-1.5 text-[15px] font-bold text-academy-primary underline-offset-4 hover:underline">
             <Instagram size={15} /> @{instagram.account}
           </a>
         </div>
 
         {shown.length > 2 && (
-          <div className="mt-4 flex gap-1.5 overflow-x-auto hide-scrollbar">
+          <div className="mt-8 flex justify-center gap-1.5 overflow-x-auto hide-scrollbar">
             {shown.map(t => (
               <button key={t.id} type="button" onClick={() => setTag(t.id)}
                       className={`shrink-0 px-3 py-1.5 rounded-full text-[13px] font-bold border transition-colors ${

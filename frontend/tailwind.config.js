@@ -32,14 +32,16 @@ export default {
         },
       },
       fontFamily: {
-        sans:    ['"Inter"', 'system-ui', 'sans-serif'],
-        // Titres : Archivo va réellement jusqu'au 900 et a le dessin large des
-        // affiches d'évènement. Inter s'arrêtait à 800 et le 900 demandé par
-        // `font-black` était un faux gras fabriqué par le navigateur.
-        display: ['"Archivo"', '"Inter"', 'system-ui', 'sans-serif'],
-        mono:    ['"Inter"', 'system-ui', 'sans-serif'],
+        sans:    ['"Figtree"', 'system-ui', 'sans-serif'],
+        display: ['"Figtree"', 'system-ui', 'sans-serif'],
+        mono:    ['"Figtree"', 'system-ui', 'sans-serif'],
         // Lettrage de bande dessinée : la carte du parcours, et rien d'autre.
-        comic:   ['"Bangers"', '"Archivo"', 'system-ui', 'sans-serif'],
+        comic:   ['"Bangers"', '"Figtree"', 'system-ui', 'sans-serif'],
+      },
+      // `font-black` est employé partout pour les titres ; plafonné à 800, il
+      // donne le gras net et sans excès des titres de la refonte.
+      fontWeight: {
+        black: '800',
       },
       boxShadow: {
         'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',

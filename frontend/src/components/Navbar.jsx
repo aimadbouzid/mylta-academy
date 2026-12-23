@@ -133,12 +133,10 @@ export default function Navbar({ onLoginClick }) {
         <TopBanner />
       </div>
 
-      <div className={`w-full px-2 sm:px-4 lg:px-8 pointer-events-none transition-all duration-500 ${scrolled ? 'mt-1 sm:mt-1.5' : 'mt-1 sm:mt-1.5'}`}>
-        <nav className="pointer-events-auto w-full max-w-6xl mx-auto bg-white/95 md:bg-white/70 dark:bg-academy-surfaceDark/70 md:backdrop-blur-[32px] md:saturate-[1.2] border border-white/80 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.1)] rounded-[20px] md:rounded-full transition-all duration-500 hover:bg-white/80 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.15)] relative">
-          {/* Subtle inner highlight */}
-          <div className="hidden md:block absolute inset-0 rounded-[20px] md:rounded-full border border-white/40 pointer-events-none mix-blend-overlay"></div>
-          
-          <div className="w-full flex items-center justify-between h-[52px] md:h-16 px-4 lg:px-6 gap-3 xl:gap-6 relative z-10">
+      <div className="w-full pointer-events-none">
+        <nav className={`pointer-events-auto w-full bg-white dark:bg-academy-surface border-b border-academy-border transition-shadow duration-300 relative ${scrolled ? 'shadow-[0_6px_20px_-12px_rgba(0,0,0,0.18)]' : ''}`}>
+
+          <div className="w-full max-w-7xl mx-auto flex items-center justify-between h-14 md:h-[72px] px-4 lg:px-8 gap-3 xl:gap-6 relative z-10">
 
             {/* Logo */}
             <Link 
@@ -150,51 +148,51 @@ export default function Navbar({ onLoginClick }) {
             </Link>
 
             {/* Nav Links — Desktop */}
-            <div className="hidden xl:flex items-center gap-0.5 shrink-0 bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/[0.03]">
-              <Link to="/courses" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-neutral-600 dark:text-academy-textMain/60 hover:text-black hover:bg-white hover:shadow-xs transition-all flex items-center gap-1.5">
-                <BookOpen size={15} /> {t('nav.courses')}
+            <div className="hidden xl:flex items-center gap-1 shrink-0">
+              <Link to="/courses" className="px-3 py-2 whitespace-nowrap rounded-lg text-[15px] font-semibold text-academy-textMain/75 hover:text-academy-textMain transition-colors flex items-center gap-1.5">
+                {t('nav.courses')}
               </Link>
 
-              <Link to="/mission" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-neutral-600 dark:text-academy-textMain/60 hover:text-black hover:bg-white hover:shadow-xs transition-all flex items-center gap-1.5">
-                <Target size={15} /> {t('nav.mission')}
+              <Link to="/mission" className="px-3 py-2 whitespace-nowrap rounded-lg text-[15px] font-semibold text-academy-textMain/75 hover:text-academy-textMain transition-colors flex items-center gap-1.5">
+                {t('nav.mission')}
               </Link>
               {settings?.modules?.resourcesEnabled !== false && (
-                <Link to="/resources" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-neutral-600 dark:text-academy-textMain/60 hover:text-black hover:bg-white hover:shadow-xs transition-all flex items-center gap-1.5">
-                  <Gift size={15} /> {t('nav.resources') || "Ressources"}
+                <Link to="/resources" className="px-3 py-2 whitespace-nowrap rounded-lg text-[15px] font-semibold text-academy-textMain/75 hover:text-academy-textMain transition-colors flex items-center gap-1.5">
+                  {t('nav.resources') || "Ressources"}
                 </Link>
               )}
               {settings?.coaching?.enabled !== false && (
-                <Link to="/coaching" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-neutral-600 dark:text-academy-textMain/60 hover:text-black hover:bg-white hover:shadow-xs transition-all flex items-center gap-1.5">
-                  <CalendarDays size={15} /> Coaching
+                <Link to="/coaching" className="px-3 py-2 whitespace-nowrap rounded-lg text-[15px] font-semibold text-academy-textMain/75 hover:text-academy-textMain transition-colors flex items-center gap-1.5">
+                  Coaching
                 </Link>
               )}
               {settings?.inPerson?.enabled !== false && (
-                <Link to="/coaching-presentiel" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-neutral-600 dark:text-academy-textMain/60 hover:text-black hover:bg-white hover:shadow-xs transition-all flex items-center gap-1.5">
-                  <Users size={15} /> Présentiel
+                <Link to="/coaching-presentiel" className="px-3 py-2 whitespace-nowrap rounded-lg text-[15px] font-semibold text-academy-textMain/75 hover:text-academy-textMain transition-colors flex items-center gap-1.5">
+                  Présentiel
                 </Link>
               )}
               {settings?.express?.enabled && (
-                <Link to="/formation-1-jour" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-neutral-600 dark:text-academy-textMain/60 hover:text-black hover:bg-white hover:shadow-xs transition-all flex items-center gap-1.5">
-                  <Clapperboard size={15} /> 1 jour
+                <Link to="/formation-1-jour" className="px-3 py-2 whitespace-nowrap rounded-lg text-[15px] font-semibold text-academy-textMain/75 hover:text-academy-textMain transition-colors flex items-center gap-1.5">
+                  1 jour
                 </Link>
               )}
               {isAuthenticated && !isAdmin && !isInstructor && (
-                <Link to="/my-courses" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-neutral-600 dark:text-academy-textMain/60 hover:text-black hover:bg-white hover:shadow-xs transition-all flex items-center gap-1.5">
-                  <PlayCircle size={15} /> {t('nav.my_courses') || 'Mes Formations'}
+                <Link to="/my-courses" className="px-3 py-2 whitespace-nowrap rounded-lg text-[15px] font-semibold text-academy-textMain/75 hover:text-academy-textMain transition-colors flex items-center gap-1.5">
+                  {t('nav.my_courses') || 'Mes Formations'}
                 </Link>
               )}
               {!isAuthenticated && settings?.modules?.instructorEnabled !== false && (
-                <Link to="/become-instructor" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-indigo-600 dark:text-indigo-400 hover:bg-white hover:shadow-xs transition-all flex items-center gap-1.5">
-                  <Award size={15} /> {t('nav.instructor') || 'Formateur'}
+                <Link to="/become-instructor" className="px-3 py-2 whitespace-nowrap rounded-lg text-[15px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 transition-colors flex items-center gap-1.5">
+                  {t('nav.instructor') || 'Formateur'}
                 </Link>
               )}
               {isInstructor && (
-                <Link to="/instructor" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm transition-all flex items-center gap-1.5">
+                <Link to="/instructor" className="px-3.5 py-2 whitespace-nowrap rounded-lg text-[14px] font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-sm transition-all flex items-center gap-1.5">
                   <LayoutDashboard size={15} /> Dashboard
                 </Link>
               )}
               {isAdmin && (
-                <Link to="/admin" className="px-3 py-2 whitespace-nowrap rounded-full text-[13px] font-bold text-academy-onPrimary bg-academy-primary hover:bg-academy-dark shadow-sm transition-all flex items-center gap-1.5">
+                <Link to="/admin" className="px-3.5 py-2 whitespace-nowrap rounded-lg text-[14px] font-bold text-academy-onPrimary bg-academy-primary hover:bg-academy-light shadow-sm transition-all flex items-center gap-1.5">
                   <LayoutDashboard size={15} /> {t('nav.admin')}
                 </Link>
               )}
@@ -207,7 +205,7 @@ export default function Navbar({ onLoginClick }) {
               <div className="relative">
                 <button
                   onClick={() => { setLangOpen(p => !p); setNotifOpen(false); setUserMenuOpen(false) }}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-full hover:bg-black/5 transition-all text-neutral-600 dark:text-academy-textMain/60 font-semibold text-[13px]"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg hover:bg-black/5 transition-all text-academy-textMain/75 font-semibold text-[14px]"
                   title="Changer de langue"
                 >
                   <Globe size={15} />
@@ -351,11 +349,11 @@ export default function Navbar({ onLoginClick }) {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2 bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/[0.03]">
-                <button onClick={handleLoginClick} className="px-4 py-2 rounded-full text-[13px] font-bold text-neutral-600 dark:text-academy-textMain/60 hover:text-black hover:bg-white hover:shadow-sm transition-all">
+              <div className="flex items-center gap-2.5">
+                <button onClick={handleLoginClick} className="px-4 py-2 rounded-lg border-2 border-academy-primary text-[14px] font-bold text-academy-primary hover:bg-academy-primary hover:text-academy-onPrimary transition-colors">
                   {t('navbar.login')}
                 </button>
-                <button onClick={handleLoginClick} className="px-5 py-2 rounded-full text-[13px] font-bold text-academy-onPrimary bg-academy-primary hover:bg-academy-dark shadow-md hover:shadow-lg transition-all">
+                <button onClick={handleLoginClick} className="px-5 py-2.5 rounded-lg text-[14px] font-bold text-academy-onPrimary bg-academy-primary hover:bg-academy-light transition-colors">
                   {t('navbar.register')}
                 </button>
               </div>
@@ -374,8 +372,8 @@ export default function Navbar({ onLoginClick }) {
 
       {/* Mobile Menu — Design Solide & Épuré */}
       {mobileOpen && (
-        <div className="xl:hidden absolute top-[calc(100%+8px)] left-0 right-0 z-50 pointer-events-auto">
-          <div className="bg-white dark:bg-academy-surfaceDark/95 border border-black/5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] rounded-[20px] overflow-hidden">
+        <div className="xl:hidden absolute top-[calc(100%+8px)] left-3 right-3 z-50 pointer-events-auto">
+          <div className="bg-white dark:bg-academy-surfaceDark/95 border border-black/5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] rounded-2xl overflow-hidden">
             <div className="p-3 flex flex-col gap-1.5">
               <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-xl text-neutral-700 dark:text-academy-textMain/75 font-bold hover:bg-black/5 hover:text-black transition-colors">
                 <Home size={16} /> Accueil
