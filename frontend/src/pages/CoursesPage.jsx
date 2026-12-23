@@ -13,6 +13,7 @@ import SEOHead from '../components/SEOHead'
 import { useCourses } from '../hooks/useCourses'
 import { useAuth } from '../context/AuthContext'
 import { useLanguage } from '../context/LanguageContext'
+import SiteFooter from '../components/SiteFooter'
 
 const CATEGORIES = ['Tous', 'Marketing', 'Tech', 'Business', 'Design', 'Finance']
 const LEVELS     = ['Tous', 'Débutant', 'Intermédiaire', 'Avancé']
@@ -69,25 +70,25 @@ export default function CoursesPage() {
         <Navbar onLoginClick={() => setLoginOpen(true)} />
 
         {/* Header de page */}
-        <div className="pt-32 sm:pt-36 lg:pt-40 pb-2 lg:pb-8 bg-red-950/5 border-red-900/10 backdrop-blur-md border-b border-academy-border relative overflow-hidden">
+        <div className="pt-32 sm:pt-36 lg:pt-44 pb-6 lg:pb-12 border-b border-academy-border relative overflow-hidden">
           <div className="absolute inset-0"
                style={{ background: 'radial-gradient(ellipse 60% 100% at 50% 0%, rgba(26,24,18,0.05) 0%, transparent 70%)' }} />
           <div className="section-container relative">
-            <div className="flex items-center gap-2 text-academy-textMain/50 font-medium text-xs sm:text-sm mb-1 lg:mb-4">
+            <div className="flex items-center gap-2 text-academy-textMain/50 font-medium text-xs sm:text-sm mb-3 lg:mb-5">
               <Link to="/" className="hover:text-academy-primary transition-colors cursor-pointer">{t('courses_page.home')}</Link>
               <span>/</span>
               <span className="text-academy-primary font-bold">{t('courses_page.formations')}</span>
             </div>
-            <h1 className="font-display font-black text-2xl sm:text-4xl lg:text-5xl text-academy-textMain mb-0.5 lg:mb-2 tracking-tight">
-              {t('courses_page.title_all')} <span className="text-academy-primary">{t('courses_page.title_formations')}</span>
+            <h1 className="font-display font-black text-[30px] sm:text-5xl lg:text-[60px] leading-[1.06] text-academy-textMain mb-3 lg:mb-4 tracking-[-0.03em]">
+              {t('courses_page.title_all')} <span className="hero-mark">{t('courses_page.title_formations')}</span>
             </h1>
-            <p className="text-academy-textMain/60 font-medium text-sm sm:text-base">
+            <p className="text-academy-textMain/60 font-medium text-[15px] sm:text-lg">
               {loading ? t('courses_page.searching') : (total > 0 ? (total === 1 ? t('courses_page.found_single') : t('courses_page.found_multiple').replace('{total}', total)) : t('courses_page.found_none'))}
             </p>
           </div>
         </div>
 
-        <div className="section-container py-3 lg:py-10">
+        <div className="section-container py-6 lg:py-12">
           {/* ── Barre de recherche + filtres ── */}
           <div className="flex flex-col sm:flex-row gap-3 mb-4 lg:mb-8">
             {/* Recherche */}
@@ -174,14 +175,15 @@ export default function CoursesPage() {
           )}
 
           {!loading && !error && upcoming.length > 0 && (
-            <div className={courses.length > 0 ? 'mt-10' : ''}>
-              <h2 className="font-display font-bold text-lg sm:text-xl mb-4">Bientôt disponibles</h2>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className={courses.length > 0 ? 'mt-12 lg:mt-16' : ''}>
+              <h2 className="font-display font-black text-xl sm:text-2xl tracking-tight mb-5">Bientôt disponibles</h2>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 {upcoming.map(c => <UpcomingCourseCard key={c.id || c.title} course={c} onDetails={setUpcomingOpen} />)}
               </div>
             </div>
           )}
         </div>
+        <SiteFooter />
       </div>
 
       {upcomingOpen && <UpcomingCourseModal course={upcomingOpen} onClose={() => setUpcomingOpen(null)} />}

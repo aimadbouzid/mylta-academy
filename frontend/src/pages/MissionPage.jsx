@@ -84,22 +84,22 @@ export default function MissionPage() {
         <Navbar />
 
         {/* HERO SECTION DE LA MISSION - OPTIMISÉ MOBILE */}
-        <section className="relative pt-32 sm:pt-40 pb-12 overflow-hidden text-center px-4">
+        <section className="relative pt-32 sm:pt-40 lg:pt-44 pb-12 lg:pb-20 overflow-hidden text-center px-4">
           <div className="absolute inset-0 grid-pattern opacity-30 pointer-events-none" />
           <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(circle at 50% 30%, rgba(0, 180, 162, 0.15) 0%, transparent 75%)' }} />
 
-          <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-academy-textMain leading-[1.1]">
+          <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+            <h1 className="font-display font-black text-[34px] sm:text-5xl lg:text-[64px] text-academy-textMain leading-[1.06] tracking-[-0.03em]">
               {t('mission.hero_title_1')} <br />
               <span className="text-academy-primary-gradient">{t('mission.hero_title_2')}</span>
             </h1>
 
-            <p className="text-academy-textMain/70 text-base sm:text-lg max-w-lg mx-auto font-light">
+            <p className="text-academy-textMain/70 text-base sm:text-lg lg:text-xl max-w-xl mx-auto leading-relaxed">
               {missionData.subtitle}
             </p>
 
             <div className="pt-4 flex flex-col gap-3 justify-center max-w-xs mx-auto">
-              <Link to="/courses" className="btn-primary w-full py-4 text-sm font-bold justify-center rounded-xl">
+              <Link to="/courses" className="btn-primary w-full py-4 text-base font-bold justify-center">
                 {t('mission.join_adventure')}
                 <ArrowRight size={18} />
               </Link>
@@ -109,18 +109,18 @@ export default function MissionPage() {
 
         {/* PREUVE : déjà +170 personnes formées */}
         <section className="px-4 relative z-10">
-          <div className="max-w-md mx-auto">
+          <div className="max-w-md lg:max-w-3xl mx-auto">
             <div className="flex items-end gap-3">
-              <span className="font-display font-black text-7xl leading-none tracking-tight text-academy-textMain">+{TRAINED}</span>
+              <span className="font-display font-black text-7xl lg:text-[112px] leading-none tracking-[-0.04em] text-academy-textMain">+{TRAINED}</span>
               <span className="pb-2 text-sm font-bold uppercase tracking-[0.15em] text-academy-primary leading-tight">{c.proofLabel}</span>
             </div>
             <span className="block mt-2 h-1.5 w-24 bg-academy-primary" />
-            <p className="mt-4 text-[15px] leading-relaxed text-academy-textMain/75">{c.proofText}</p>
-            <dl className="mt-5 grid grid-cols-3 gap-px rounded-xl overflow-hidden border border-academy-border bg-academy-border">
+            <p className="mt-4 text-[15px] lg:text-lg leading-relaxed text-academy-textMain/75">{c.proofText}</p>
+            <dl className="mt-6 grid grid-cols-3 gap-px rounded-2xl overflow-hidden border border-academy-border bg-academy-border shadow-[0_10px_28px_-16px_rgba(0,0,0,0.14)]">
               {c.facts.map(([k, v]) => (
-                <div key={k} className="bg-white dark:bg-academy-surfaceDark px-3 py-2.5">
+                <div key={k} className="bg-white dark:bg-academy-surfaceDark px-3 py-3 lg:px-5 lg:py-4">
                   <dt className="text-[9px] font-bold uppercase tracking-[0.18em] text-academy-textMain/45">{k}</dt>
-                  <dd className="font-bold text-[14px] leading-tight">{v}</dd>
+                  <dd className="font-bold text-[14px] lg:text-lg leading-tight">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -128,11 +128,11 @@ export default function MissionPage() {
         </section>
 
         {/* LES 3 PILIERS EN VERSION ULTRA COURTE POUR MOBILE */}
-        <section className="py-8 px-4 relative z-10">
-          <div className="max-w-md mx-auto space-y-4">
+        <section className="py-10 lg:py-16 px-4 relative z-10">
+          <div className="max-w-md lg:max-w-5xl mx-auto space-y-4 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-5">
             
             {/* Confiance */}
-            <div className="flex items-start gap-4 p-5 rounded-2xl bg-academy-surfaceDark/40 border border-red-500/20 backdrop-blur-sm">
+            <div className="card-academy flex items-start gap-4 p-5 lg:p-6">
               <div className="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-red-500 flex-shrink-0">
                 <ShieldCheck size={24} />
               </div>
@@ -146,7 +146,7 @@ export default function MissionPage() {
             </div>
 
             {/* Savoir */}
-            <div className="flex items-start gap-4 p-5 rounded-2xl bg-academy-surfaceDark/40 border border-academy-primary/20 backdrop-blur-sm">
+            <div className="card-academy flex items-start gap-4 p-5 lg:p-6">
               <div className="w-12 h-12 rounded-xl bg-academy-primary/10 flex items-center justify-center text-academy-primary flex-shrink-0">
                 <Lightbulb size={24} />
               </div>
@@ -160,7 +160,7 @@ export default function MissionPage() {
             </div>
 
             {/* Motivation */}
-            <div className="flex items-start gap-4 p-5 rounded-2xl bg-academy-surfaceDark/40 border border-purple-500/20 backdrop-blur-sm">
+            <div className="card-academy flex items-start gap-4 p-5 lg:p-6">
               <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500 flex-shrink-0">
                 <TrendingUp size={24} />
               </div>
@@ -177,41 +177,41 @@ export default function MissionPage() {
         </section>
 
         {/* NOS PROMESSES */}
-        <section className="py-6 px-4">
-          <div className="max-w-md mx-auto">
-            <h2 className="font-display font-black text-2xl tracking-tight border-b-2 border-academy-textMain pb-2">{c.promisesTitle}</h2>
+        <section className="py-6 lg:py-10 px-4">
+          <div className="max-w-md lg:max-w-3xl mx-auto">
+            <h2 className="sec-title font-display font-black !mt-0 border-b-2 border-academy-textMain pb-3">{c.promisesTitle}</h2>
             <ol>
               {c.promises.map((p, i) => (
-                <li key={i} className="flex gap-4 py-3.5 border-b border-academy-border">
+                <li key={i} className="flex gap-4 py-4 lg:py-5 border-b border-academy-border">
                   <span className="font-mono text-sm font-bold text-academy-primary pt-px">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[15px] font-semibold leading-snug">{p}</span>
+                  <span className="text-[15px] lg:text-lg font-semibold leading-snug">{p}</span>
                 </li>
               ))}
             </ol>
             <blockquote className="mt-8 border-s-4 border-academy-primary ps-4">
-              <p className="text-lg font-display font-bold leading-snug text-academy-textMain">{t('mission.quote')}</p>
+              <p className="text-lg lg:text-2xl font-display font-bold leading-snug text-academy-textMain">{t('mission.quote')}</p>
               <footer className="mt-2 text-xs font-bold uppercase tracking-[0.15em] text-academy-textMain/50">{t('mission.quote_author')}</footer>
             </blockquote>
           </div>
         </section>
 
         {/* CALL TO ACTION ULTRA SIMPLE */}
-        <section className="py-12 px-4 text-center">
-          <div className="max-w-md mx-auto p-6 rounded-3xl bg-gradient-to-br from-academy-primary/10 to-transparent border border-academy-primary/20">
-            <h2 className="font-display font-bold text-xl text-academy-textMain mb-2">
+        <section className="py-12 lg:py-20 px-4 text-center">
+          <div className="dark sec-ink max-w-md lg:max-w-3xl mx-auto p-7 lg:p-14 rounded-[28px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
+            <h2 className="font-display font-black text-2xl lg:text-4xl tracking-tight text-academy-textMain mb-3">
               {c.nowTitle}
             </h2>
-            <p className="text-academy-textMain/60 text-sm mb-6">
+            <p className="text-academy-textMain/65 text-sm lg:text-lg mb-7 max-w-xl mx-auto">
               {c.nowText}
             </p>
-            <Link to="/courses" className="btn-primary w-full py-4 text-sm font-bold inline-flex justify-center items-center gap-2 rounded-xl">
+            <Link to="/courses" className="btn-primary w-full sm:w-auto sm:px-10 py-4 text-base font-bold inline-flex justify-center items-center gap-2">
               <BookOpen size={18} /> {t('mission.cta_button')}
             </Link>
           </div>
         </section>
 
         {/* FOOTER */}
-        <footer className="py-6 text-center text-xs text-academy-textMain/40">
+        <footer className="dark sec-ink py-8 text-center text-xs text-academy-textMain/50">
           <p>© {new Date().getFullYear()} Mylta Academy. {t('mission.footer')}</p>
         </footer>
       </div>

@@ -6,6 +6,7 @@ import SEOHead from '../components/SEOHead'
 import { useSiteSettings } from '../context/SiteSettingsContext'
 import api from '../api/axios'
 import { useLanguage } from '../context/LanguageContext'
+import SiteFooter from '../components/SiteFooter'
 
 // --- Composant Compte à Rebours ---
 function Countdown({ endsAt }) {
@@ -182,7 +183,7 @@ export default function CourseDetails() {
                       {t('course_details.level')} {course.level}
                     </span>
                   </div>
-                  <h1 className="font-display font-black text-3xl sm:text-5xl text-academy-textMain mb-4 leading-tight tracking-tight">
+                  <h1 className="font-display font-black text-[30px] sm:text-5xl lg:text-[56px] text-academy-textMain mb-4 leading-[1.06] tracking-[-0.03em]">
                     {course.title}
                   </h1>
                   <p className="text-academy-textMain/70 text-base sm:text-lg leading-relaxed font-medium">
@@ -227,7 +228,7 @@ export default function CourseDetails() {
                 {course.showSyllabus || course.hasAccess ? (
                   <div className="space-y-6 pt-2">
                     <div className="flex items-center justify-between">
-                      <h2 className="font-display font-bold text-2xl text-academy-textMain">{t('course_details.program_title')}</h2>
+                      <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight text-academy-textMain">{t('course_details.program_title')}</h2>
                       <span className="text-academy-textMain/50 text-xs font-bold">{course.lessons?.length || 0} {t('course_details.video_modules')}</span>
                     </div>
                     <div className="bg-red-950/5 border-red-900/10 backdrop-blur-md border border-academy-border rounded-[20px] overflow-hidden shadow-soft">
@@ -334,6 +335,7 @@ export default function CourseDetails() {
             </div>
           </div>
         </div>
+        <SiteFooter />
       </div>
     </>
   )
